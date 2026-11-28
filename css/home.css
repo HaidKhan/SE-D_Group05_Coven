@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Coven Streetwear — Home Page Styles
+   ========================================================================== */
+
+.home-main {
+  flex: 1;
+  background-color: var(--color-ivory);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Three Vertical Collection Cards Strip
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.collections-strip {
+  padding: 2rem 2rem 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.collections-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.collection-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-ivory);
+  border: 2px solid var(--color-dark-wine);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(36, 20, 25, 0.22);
+}
+
+/* Middle card raised to create staggered height */
+.collection-card--center {
+  margin-top: -1.5rem;
+}
+
+.collection-img-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-dark-wine);
+}
+
+.collection-img {
+  width: 100%;
+  height: clamp(360px, 55vw, 620px);
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.collection-card:hover .collection-img {
+  transform: scale(1.045);
+}
+
+/* Label bar at the bottom of each card */
+.collection-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.1rem;
+  background-color: var(--color-dark-wine);
+}
+
+.collection-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.collection-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-blush-cream);
+  transition: color var(--transition-fast);
+}
+
+.collection-card:hover .collection-cta {
+  color: var(--color-rose-red);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Most Selling / Trending Section
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.trending-section {
+  padding: 3.5rem 2rem 5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.trending-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.trending-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1.5px solid rgba(36, 20, 25, 0.18);
+  padding-bottom: 1.1rem;
+}
+
+.trending-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  color: var(--color-dark-wine);
+  letter-spacing: -0.01em;
+}
+
+/* Sort Tabs */
+.sort-tabs {
+  display: flex;
+  gap: 0;
+  border: 1.5px solid var(--color-dark-wine);
+}
+
+.sort-tab {
+  padding: 0.6rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  color: var(--color-dark-wine);
+  border: none;
+  border-right: 1.5px solid var(--color-dark-wine);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sort-tab:last-child {
+  border-right: none;
+}
+
+.sort-tab:hover {
+  background-color: var(--color-blush-cream);
+}
+
+.sort-tab.active {
+  background-color: var(--color-dark-wine);
+  color: var(--color-ivory);
+}
+
+/* Product Cards Grid (3 columns) */
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  min-height: 340px;
+}
+
+/* Individual Trending Card */
+.trending-card {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid rgba(36, 20, 25, 0.18);
+  background-color: #ffffff;
+  text-decoration: none;
+  color: var(--color-dark-wine);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.trending-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(36, 20, 25, 0.12);
+}
+
+.trending-card-img-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-blush-cream);
+  flex-shrink: 0;
+}
+
+.trending-card-img {
+  width: 100%;
+  height: clamp(180px, 22vw, 300px);
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.trending-card:hover .trending-card-img {
+  transform: scale(1.04);
+}
+
+.trending-card-info {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.trending-card-rank {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cherry);
+}
+
+.trending-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-dark-wine);
+}
+
+.trending-card-price {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-dark-wine);
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.trending-card-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  background-color: var(--color-cherry);
+  color: var(--color-ivory);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+}
+
+/* Skeleton loader shown while sorting changes */
+.trending-skeleton {
+  border: 1.5px solid rgba(36, 20, 25, 0.1);
+  background-color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.trending-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+  animation: skeleton-sweep 1.4s linear infinite;
+}
+
+.skeleton-block {
+  background-color: var(--color-blush-cream);
+}
+
+.skeleton-block--tall {
+  height: clamp(180px, 22vw, 300px);
+}
+
+.skeleton-block--line {
+  height: 14px;
+  margin: 0.9rem 1rem 0.4rem;
+  border-radius: 2px;
+}
+
+.skeleton-block--short {
+  height: 14px;
+  width: 55%;
+  margin: 0 1rem 1rem;
+  border-radius: 2px;
+}
+
+@keyframes skeleton-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 860px) {
+  .collections-container {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .collection-card--center {
+    margin-top: 0;
+  }
+
+  .collection-img {
+    height: clamp(260px, 70vw, 400px);
+  }
+
+  .trending-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .trending-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .collections-strip,
+  .trending-section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .sort-tab {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.74rem;
+  }
+}
