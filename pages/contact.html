@@ -9,8 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/contact.css">
-  <!-- EmailJS SDK — sends emails directly from the browser, no server needed -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
   <!-- Shared Top Navigation Bar -->
@@ -356,9 +354,50 @@
             <button type="button" id="backToPolicyBtn" class="btn btn-secondary">Back</button>
             <button type="submit" id="sendToCovenBtn" class="btn btn-primary">Send to Coven</button>
           </div>
-
-          <div id="returnFormStatus" class="form-status" aria-live="polite" hidden></div>
         </form>
+      </div>
+
+      <!-- Step 3: Completion Stage (Success OR Error + Direct Mail Fallback) -->
+      <div id="returnCompletionView" class="modal-body" hidden>
+        <div id="returnCompletionSuccess" class="completion-box" hidden>
+          <p class="completion-badge">Return Request Submitted</p>
+          <p class="completion-message">
+            Your return policy request has been sent. <strong>Coven will contact you through email.</strong>
+          </p>
+          <div id="returnSummaryList" class="completion-summary"></div>
+          <div class="modal-actions">
+            <button type="button" id="returnDoneBtn" class="btn btn-primary btn-block">Done</button>
+          </div>
+        </div>
+
+        <div id="returnCompletionError" class="completion-error-box" hidden>
+          <p class="completion-badge completion-badge-error">Could Not Complete Email</p>
+          <p id="returnErrorReason" class="completion-message">
+            Automatic email submission could not be completed at this time. Please send your return request directly using our email below:
+          </p>
+
+          <div class="direct-mail-box">
+            <span class="direct-mail-label">Direct Support Email</span>
+            <p class="direct-mail-address" id="directMailAddress">i263059@isb.nu.edu.pk</p>
+            <div class="direct-mail-actions">
+              <a
+                id="directMailtoBtn"
+                href="mailto:i263059@isb.nu.edu.pk?subject=return"
+                class="btn btn-primary"
+              >
+                Direct Mail Now
+              </a>
+              <button type="button" id="copyReturnEmailBtn" class="btn btn-outline">
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-actions split-actions">
+            <button type="button" id="retryReturnFormBtn" class="btn btn-secondary">Back to Form</button>
+            <button type="button" id="closeReturnErrorBtn" class="btn btn-outline">Close</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

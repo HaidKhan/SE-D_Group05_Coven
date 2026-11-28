@@ -1,51 +1,18 @@
 /* ==========================================================================
-   Coven Streetwear — Contact Us Page Logic
-   EmailJS (https://www.emailjs.com) sends emails directly from the browser.
+   Coven Streetwear — Contact Us Page Logic (Pure Vanilla JavaScript)
+   ========================================================================== */
 
-   ── SETUP STEPS (one-time, done by the site owner) ──────────────────────
-   1. Sign up free at https://www.emailjs.com
-   2. Add an Email Service (Gmail recommended → "Connect Account")
-   3. Create TWO Email Templates:
-
-      Template A — "coven_contact"
-        Subject : add this user in custumers that needs info
-        Body    :
-          Name:    {{from_name}}
-          Email:   {{reply_to}}
-          Phone:   {{phone}}
-
-          Message:
-          {{message}}
-
-      Template B — "coven_return"
-        Subject : return
-        Body    :
-          Return Request
-          Delivery Date : {{delivery_date}}
-          Customer Email: {{reply_to}}
-
-          Reason:
-          {{reason}}
-
-   4. Copy your PUBLIC KEY from Account → API Keys
-   5. Replace the three placeholder strings below.
-   ─────────────────────────────────────────────────────────────────────── */
-
-const EMAILJS_PUBLIC_KEY    = "YOUR_PUBLIC_KEY";       // ← paste here
-const EMAILJS_SERVICE_ID    = "YOUR_SERVICE_ID";       // ← e.g. "service_abc123"
-const EMAILJS_CONTACT_TPL   = "coven_contact";         // ← Template A ID
-const EMAILJS_RETURN_TPL    = "coven_return";          // ← Template B ID
-
+const COVEN_EMAIL = "i263059@isb.nu.edu.pk";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${COVEN_EMAIL}`;
+const COVEN_WHATSAPP_NUMBER = "923302241213";
 const CONTACT_DRAFT_KEY = "coven_contact_draft";
 
-/* ── Phone directory rendered from data ─────────────────────────────────── */
 const CALL_DIRECTORY = [
   { label: "All Time Available (24 / 7)", numbers: ["03302241213"] },
   { label: "9:00 AM – 6:00 PM Available", numbers: ["03329187475", "03359993205"] },
-  { label: "Join Us",                     numbers: ["03709189791"] },
+  { label: "Join Us", numbers: ["03709189791"] },
 ];
 
-/* ── Size guide data ────────────────────────────────────────────────────── */
 const SIZE_GUIDES = {
   clothes: {
     note: "Coven garments are cut in a relaxed heavyweight streetwear fit. Measurements are garment dimensions.",
@@ -54,10 +21,10 @@ const SIZE_GUIDES = {
       cm: ["Size", "Chest (cm)", "Length (cm)", "Shoulder (cm)"],
     },
     rows: [
-      { size: "S",   chestIn: 42, lengthIn: 27,   shoulderIn: 20.5 },
-      { size: "M",   chestIn: 44, lengthIn: 28,   shoulderIn: 21.5 },
-      { size: "L",   chestIn: 47, lengthIn: 29.5, shoulderIn: 22.5 },
-      { size: "XL",  chestIn: 50, lengthIn: 30.5, shoulderIn: 23.5 },
+      { size: "S", chestIn: 42, lengthIn: 27, shoulderIn: 20.5 },
+      { size: "M", chestIn: 44, lengthIn: 28, shoulderIn: 21.5 },
+      { size: "L", chestIn: 47, lengthIn: 29.5, shoulderIn: 22.5 },
+      { size: "XL", chestIn: 50, lengthIn: 30.5, shoulderIn: 23.5 },
       { size: "XXL", chestIn: 53, lengthIn: 31.5, shoulderIn: 24.5 },
     ],
   },
@@ -68,28 +35,22 @@ const SIZE_GUIDES = {
       cm: ["EU", "UK", "US", "Foot Length (cm)"],
     },
     rows: [
-      { eu: "38", uk: "5",    us: "6",    footCm: 24.0 },
-      { eu: "39", uk: "6",    us: "7",    footCm: 24.7 },
-      { eu: "40", uk: "6.5",  us: "7.5",  footCm: 25.4 },
-      { eu: "41", uk: "7.5",  us: "8.5",  footCm: 26.0 },
-      { eu: "42", uk: "8",    us: "9",    footCm: 26.7 },
-      { eu: "43", uk: "9",    us: "10",   footCm: 27.3 },
-      { eu: "44", uk: "9.5",  us: "10.5", footCm: 28.0 },
+      { eu: "38", uk: "5", us: "6", footCm: 24.0 },
+      { eu: "39", uk: "6", us: "7", footCm: 24.7 },
+      { eu: "40", uk: "6.5", us: "7.5", footCm: 25.4 },
+      { eu: "41", uk: "7.5", us: "8.5", footCm: 26.0 },
+      { eu: "42", uk: "8", us: "9", footCm: 26.7 },
+      { eu: "43", uk: "9", us: "10", footCm: 27.3 },
+      { eu: "44", uk: "9.5", us: "10.5", footCm: 28.0 },
       { eu: "45", uk: "10.5", us: "11.5", footCm: 28.7 },
     ],
   },
 };
 
 let activeSizeCategory = "clothes";
-let activeUnit         = "in";
+let activeUnit = "in";
 
-/* ════════════════════════════════════════════════════════════════════════
-   BOOT
-   ════════════════════════════════════════════════════════════════════════ */
 document.addEventListener("DOMContentLoaded", () => {
-  // Initialise EmailJS with the public key
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
   renderCallDirectory();
   initContactForm();
   initModals();
@@ -129,32 +90,28 @@ function renderCallDirectory() {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   GET IN TOUCH FORM  →  sends via EmailJS (Template: coven_contact)
+   GET IN TOUCH FORM → sends details to WhatsApp (03302241213)
    ════════════════════════════════════════════════════════════════════════ */
 function initContactForm() {
-  const form          = document.getElementById("contactForm");
-  const nameInput     = document.getElementById("fullName");
-  const emailInput    = document.getElementById("emailAddress");
-  const phoneInput    = document.getElementById("phoneNumber");
-  const messageInput  = document.getElementById("userMessage");
-  const clearBtn      = document.getElementById("clearAllBtn");
-  const submitBtn     = document.getElementById("submitContactBtn");
-  const statusBox     = document.getElementById("contactFormStatus");
+  const form = document.getElementById("contactForm");
+  const nameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("emailAddress");
+  const phoneInput = document.getElementById("phoneNumber");
+  const messageInput = document.getElementById("userMessage");
+  const clearBtn = document.getElementById("clearAllBtn");
+  const statusBox = document.getElementById("contactFormStatus");
 
-  if (!form) return;
+  if (!form || !nameInput || !emailInput || !phoneInput || !messageInput || !clearBtn) return;
 
-  // Restore saved draft
   restoreContactDraft({ nameInput, emailInput, phoneInput, messageInput });
 
-  // Live-save draft on input + clear validation error
-  [nameInput, emailInput, phoneInput, messageInput].forEach((f) => {
-    f.addEventListener("input", () => {
-      clearFieldError(f);
+  [nameInput, emailInput, phoneInput, messageInput].forEach((field) => {
+    field.addEventListener("input", () => {
+      clearFieldError(field);
       saveContactDraft({ nameInput, emailInput, phoneInput, messageInput });
     });
   });
 
-  // Clear All
   clearBtn.addEventListener("click", () => {
     form.reset();
     [nameInput, emailInput, phoneInput, messageInput].forEach(clearFieldError);
@@ -163,92 +120,103 @@ function initContactForm() {
     nameInput.focus();
   });
 
-  // Submit → WhatsApp
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-    const name    = nameInput.value.trim();
-    const email   = emailInput.value.trim();
-    const phone   = phoneInput.value.trim();
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
     const message = messageInput.value.trim();
 
-    // Validate
     let ok = true;
-    if (name.length < 2)      { setFieldError(nameInput,    "fullNameError",     "Please enter your full name (at least 2 characters)."); ok = false; }
-    if (!isValidEmail(email)) { setFieldError(emailInput,   "emailAddressError", "Please enter a valid email address.");                   ok = false; }
-    if (!isValidPhone(phone)) { setFieldError(phoneInput,   "phoneNumberError",  "Please enter a valid phone number (7–15 digits).");      ok = false; }
-    if (message.length < 5)   { setFieldError(messageInput, "userMessageError",  "Please write a message (at least 5 characters).");       ok = false; }
+    if (name.length < 2) {
+      setFieldError(nameInput, "fullNameError", "Please enter your full name (at least 2 characters).");
+      ok = false;
+    }
+    if (!isValidEmail(email)) {
+      setFieldError(emailInput, "emailAddressError", "Please enter a valid email address.");
+      ok = false;
+    }
+    if (!isValidPhone(phone)) {
+      setFieldError(phoneInput, "phoneNumberError", "Please enter a valid phone number (7–15 digits).");
+      ok = false;
+    }
+    if (message.length < 5) {
+      setFieldError(messageInput, "userMessageError", "Please write a message (at least 5 characters).");
+      ok = false;
+    }
     if (!ok) return;
 
-    // Build WhatsApp message
     const waText = [
-      "🛍 *New Coven Customer Inquiry*",
+      "New Coven Customer Inquiry",
       "",
-      `*Name:*    ${name}`,
-      `*Email:*   ${email}`,
-      `*Phone:*   ${phone}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
       "",
-      `*Message:*`,
+      "Message:",
       message,
     ].join("\n");
 
-    // Open WhatsApp chat with 03302241213 (Pakistan +92)
-    const waUrl = `https://wa.me/923302241213?text=${encodeURIComponent(waText)}`;
+    const waUrl = `https://wa.me/${COVEN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
     form.reset();
     localStorage.removeItem(CONTACT_DRAFT_KEY);
-    showStatus(statusBox, "✓ Opening WhatsApp — your details are pre-filled and ready to send!", false);
+    showStatus(statusBox, "Opening WhatsApp (03302241213) — your details are pre-filled and ready to send.", false);
   });
 }
 
-/* ── Draft helpers ──────────────────────────────────────────────────────── */
 function saveContactDraft({ nameInput, emailInput, phoneInput, messageInput }) {
   try {
-    localStorage.setItem(CONTACT_DRAFT_KEY, JSON.stringify({
-      name:    nameInput.value,
-      email:   emailInput.value,
-      phone:   phoneInput.value,
-      message: messageInput.value,
-    }));
-  } catch {}
+    localStorage.setItem(
+      CONTACT_DRAFT_KEY,
+      JSON.stringify({
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value,
+        message: messageInput.value,
+      })
+    );
+  } catch {
+    // Ignore storage quota or private mode restrictions
+  }
 }
 
 function restoreContactDraft({ nameInput, emailInput, phoneInput, messageInput }) {
   try {
     const raw = localStorage.getItem(CONTACT_DRAFT_KEY);
     if (!raw) return;
-    const d = JSON.parse(raw);
-    if (d.name)    nameInput.value    = d.name;
-    if (d.email)   emailInput.value   = d.email;
-    if (d.phone)   phoneInput.value   = d.phone;
-    if (d.message) messageInput.value = d.message;
-  } catch {}
+    const draft = JSON.parse(raw);
+    if (draft.name) nameInput.value = draft.name;
+    if (draft.email) emailInput.value = draft.email;
+    if (draft.phone) phoneInput.value = draft.phone;
+    if (draft.message) messageInput.value = draft.message;
+  } catch {
+    // Ignore malformed saved draft
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   MODALS — open / close / keyboard escape
+   MODALS
    ════════════════════════════════════════════════════════════════════════ */
 function initModals() {
-  document.getElementById("openReturnModalBtn")
-    ?.addEventListener("click", () => openModal("returnModal"));
-
-  document.getElementById("openSizeGuideBtn")
-    ?.addEventListener("click", () => openModal("sizeGuideModal"));
+  document.getElementById("openReturnModalBtn")?.addEventListener("click", () => openModal("returnModal"));
+  document.getElementById("openSizeGuideBtn")?.addEventListener("click", () => openModal("sizeGuideModal"));
 
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
   });
 
   document.querySelectorAll(".modal-overlay").forEach((overlay) => {
-    overlay.addEventListener("click", (ev) => {
-      if (ev.target === overlay) closeModal(overlay.id);
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeModal(overlay.id);
     });
   });
 
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "Escape") return;
-    document.querySelectorAll(".modal-overlay:not([hidden])").forEach((m) => closeModal(m.id));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll(".modal-overlay:not([hidden])").forEach((modal) => closeModal(modal.id));
   });
 }
 
@@ -269,76 +237,220 @@ function closeModal(id) {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   RETURN FLOW  →  sends via EmailJS (Template: coven_return)
+   RETURN POLICY FLOW → Policy → Form → Completion Stage (Success or Direct Mail)
    ════════════════════════════════════════════════════════════════════════ */
 function initReturnFlow() {
-  const policyView  = document.getElementById("returnPolicyView");
-  const formView    = document.getElementById("returnFormView");
-  const modalTitle  = document.getElementById("returnModalTitle");
+  const policyView = document.getElementById("returnPolicyView");
+  const formView = document.getElementById("returnFormView");
+  const completionView = document.getElementById("returnCompletionView");
+  const modalTitle = document.getElementById("returnModalTitle");
   const showFormBtn = document.getElementById("showReturnFormBtn");
-  const backBtn     = document.getElementById("backToPolicyBtn");
-  const returnForm  = document.getElementById("returnApplyForm");
-  const dateInput   = document.getElementById("deliveryDate");
+  const backBtn = document.getElementById("backToPolicyBtn");
+  const returnForm = document.getElementById("returnApplyForm");
+  const dateInput = document.getElementById("deliveryDate");
   const reasonInput = document.getElementById("returnReason");
-  const emailInput  = document.getElementById("returnEmail");
-  const sendBtn     = document.getElementById("sendToCovenBtn");
-  const statusBox   = document.getElementById("returnFormStatus");
+  const emailInput = document.getElementById("returnEmail");
+  const sendBtn = document.getElementById("sendToCovenBtn");
+
+  const doneBtn = document.getElementById("returnDoneBtn");
+  const retryBtn = document.getElementById("retryReturnFormBtn");
+  const closeErrorBtn = document.getElementById("closeReturnErrorBtn");
+  const copyEmailBtn = document.getElementById("copyReturnEmailBtn");
 
   if (!returnForm) return;
 
-  // Cap date picker at today
   if (dateInput) dateInput.setAttribute("max", getTodayISO());
 
   showFormBtn?.addEventListener("click", () => {
     policyView?.setAttribute("hidden", "");
+    completionView?.setAttribute("hidden", "");
     formView?.removeAttribute("hidden");
     if (modalTitle) modalTitle.textContent = "Apply for Return";
     dateInput?.focus();
   });
 
   backBtn?.addEventListener("click", resetReturnModalView);
+  doneBtn?.addEventListener("click", () => closeModal("returnModal"));
+  closeErrorBtn?.addEventListener("click", () => closeModal("returnModal"));
 
-  [dateInput, reasonInput, emailInput].forEach((f) => {
-    f?.addEventListener("input", () => clearFieldError(f));
+  retryBtn?.addEventListener("click", () => {
+    completionView?.setAttribute("hidden", "");
+    formView?.removeAttribute("hidden");
+    if (modalTitle) modalTitle.textContent = "Apply for Return";
+    dateInput?.focus();
   });
 
-  returnForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+  copyEmailBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(COVEN_EMAIL);
+      copyEmailBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyEmailBtn.textContent = "Copy Email";
+      }, 2000);
+    } catch {
+      copyEmailBtn.textContent = COVEN_EMAIL;
+    }
+  });
 
-    const date   = dateInput?.value       ?? "";
+  [dateInput, reasonInput, emailInput].forEach((field) => {
+    field?.addEventListener("input", () => clearFieldError(field));
+  });
+
+  returnForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const date = dateInput?.value ?? "";
     const reason = reasonInput?.value.trim() ?? "";
-    const email  = emailInput?.value.trim()  ?? "";
+    const email = emailInput?.value.trim() ?? "";
 
-    // Validate
     let ok = true;
     const dateCheck = validateDeliveryDate(date);
-    if (!dateCheck.valid)     { setFieldError(dateInput,   "deliveryDateError", dateCheck.message);                        ok = false; }
-    if (reason.length < 5)   { setFieldError(reasonInput, "returnReasonError", "Please explain why you want to return."); ok = false; }
-    if (!isValidEmail(email)) { setFieldError(emailInput,  "returnEmailError",  "Please enter a valid email address.");    ok = false; }
+    if (!dateCheck.valid) {
+      setFieldError(dateInput, "deliveryDateError", dateCheck.message);
+      ok = false;
+    }
+    if (reason.length < 5) {
+      setFieldError(reasonInput, "returnReasonError", "Please explain why you want to return.");
+      ok = false;
+    }
+    if (!isValidEmail(email)) {
+      setFieldError(emailInput, "returnEmailError", "Please enter a valid email address.");
+      ok = false;
+    }
     if (!ok) return;
 
-    // Build WhatsApp message for return
-    const waText = [
-      "🔄 *Coven Return Request*",
-      "",
-      `*Delivery Date:*  ${date}`,
-      `*Customer Email:* ${email}`,
-      "",
-      "*Reason for Return:*",
+    setButtonState(sendBtn, true, "Sending…");
+
+    const result = await sendReturnEmail({
+      deliveryDate: date,
+      email,
       reason,
-    ].join("\n");
+    });
 
-    const waUrl = `https://wa.me/923302241213?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl, "_blank", "noopener,noreferrer");
+    setButtonState(sendBtn, false, "Send to Coven");
 
-    returnForm.reset();
-    showStatus(statusBox, "✓ Opening WhatsApp — your return details are pre-filled. Coven will contact you through email.", false);
+    showReturnCompletionStage({
+      ok: result.ok,
+      errorMessage: result.message,
+      deliveryDate: date,
+      email,
+      reason,
+    });
   });
+}
+
+async function sendReturnEmail({ deliveryDate, email, reason }) {
+  if (window.location.protocol === "file:") {
+    return {
+      ok: false,
+      message:
+        "Email completion is not possible directly from a local file path. Please send your return request directly to the email below:",
+    };
+  }
+
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        deliveryDate,
+        reason,
+        _subject: "return",
+        _replyto: email,
+        _captcha: "false",
+        _template: "table",
+      }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.success === "false" || data.success === false) {
+      return {
+        ok: false,
+        message:
+          "Email completion is not possible at this time. Please email your return details directly to the address below:",
+      };
+    }
+
+    return { ok: true, message: "" };
+  } catch {
+    return {
+      ok: false,
+      message:
+        "Email completion is not possible right now (network or server error). Please email your return details directly to the address below:",
+    };
+  }
+}
+
+function showReturnCompletionStage({ ok, errorMessage, deliveryDate, email, reason }) {
+  const policyView = document.getElementById("returnPolicyView");
+  const formView = document.getElementById("returnFormView");
+  const completionView = document.getElementById("returnCompletionView");
+  const successBox = document.getElementById("returnCompletionSuccess");
+  const errorBox = document.getElementById("returnCompletionError");
+  const modalTitle = document.getElementById("returnModalTitle");
+  const summaryList = document.getElementById("returnSummaryList");
+  const errorReasonEl = document.getElementById("returnErrorReason");
+  const directMailtoBtn = document.getElementById("directMailtoBtn");
+
+  policyView?.setAttribute("hidden", "");
+  formView?.setAttribute("hidden", "");
+  completionView?.removeAttribute("hidden");
+
+  if (ok) {
+    if (modalTitle) modalTitle.textContent = "Return Request Completed";
+    successBox?.removeAttribute("hidden");
+    errorBox?.setAttribute("hidden", "");
+
+    if (summaryList) {
+      summaryList.innerHTML = "";
+      [
+        `Delivery Date: ${deliveryDate}`,
+        `Your Email: ${email}`,
+        `Reason: ${reason}`,
+      ].forEach((line) => {
+        const p = document.createElement("p");
+        p.style.margin = "0";
+        p.textContent = line;
+        summaryList.appendChild(p);
+      });
+    }
+
+    document.getElementById("returnApplyForm")?.reset();
+  } else {
+    if (modalTitle) modalTitle.textContent = "Completion Error — Direct Mail";
+    successBox?.setAttribute("hidden", "");
+    errorBox?.removeAttribute("hidden");
+
+    if (errorReasonEl && errorMessage) {
+      errorReasonEl.textContent = errorMessage;
+    }
+
+    if (directMailtoBtn) {
+      const mailBody = [
+        "Return Request Details:",
+        `Product Delivery Date: ${deliveryDate}`,
+        `Customer Email: ${email}`,
+        "",
+        "Reason for Return:",
+        reason,
+      ].join("\n");
+      directMailtoBtn.href = `mailto:${COVEN_EMAIL}?subject=${encodeURIComponent("return")}&body=${encodeURIComponent(mailBody)}`;
+    }
+  }
 }
 
 function resetReturnModalView() {
   document.getElementById("returnPolicyView")?.removeAttribute("hidden");
   document.getElementById("returnFormView")?.setAttribute("hidden", "");
+  document.getElementById("returnCompletionView")?.setAttribute("hidden", "");
+  document.getElementById("returnCompletionSuccess")?.setAttribute("hidden", "");
+  document.getElementById("returnCompletionError")?.setAttribute("hidden", "");
+
   const title = document.getElementById("returnModalTitle");
   if (title) title.textContent = "Return Policy";
 
@@ -347,17 +459,16 @@ function resetReturnModalView() {
     form.reset();
     form.querySelectorAll(".form-rect").forEach(clearFieldError);
   }
-
-  hideStatus(document.getElementById("returnFormStatus"));
 }
 
 function validateDeliveryDate(value) {
   if (!value) return { valid: false, message: "Please select your product delivery date." };
 
   const [y, m, d] = value.split("-").map(Number);
-  const selected  = new Date(y, m - 1, d);
-  const today     = new Date(); today.setHours(0, 0, 0, 0);
-  const diffDays  = Math.round((today - selected) / 864e5);
+  const selected = new Date(y, m - 1, d);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffDays = Math.round((today - selected) / 864e5);
 
   if (diffDays < 0) return { valid: false, message: "Delivery date cannot be in the future." };
   if (diffDays > 3) return { valid: false, message: "Return is only applicable within 3 days after delivery." };
@@ -373,7 +484,7 @@ function initSizeGuide() {
     btn.addEventListener("click", () => {
       activeSizeCategory = btn.getAttribute("data-size-tab");
       document.querySelectorAll("[data-size-tab]").forEach((t) => {
-        t.classList.toggle("active",        t === btn);
+        t.classList.toggle("active", t === btn);
         t.setAttribute("aria-selected", String(t === btn));
       });
       renderSizeTable();
@@ -392,7 +503,7 @@ function initSizeGuide() {
 }
 
 function renderSizeTable() {
-  const noteEl  = document.getElementById("sizeGuideNote");
+  const noteEl = document.getElementById("sizeGuideNote");
   const wrapper = document.getElementById("sizeGuideTableWrapper");
   if (!noteEl || !wrapper) return;
 
@@ -402,8 +513,7 @@ function renderSizeTable() {
   const table = document.createElement("table");
   table.className = "size-table";
 
-  // Header
-  const thead   = document.createElement("thead");
+  const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
   guide.headers[activeUnit].forEach((h) => {
     const th = Object.assign(document.createElement("th"), { scope: "col", textContent: h });
@@ -411,16 +521,16 @@ function renderSizeTable() {
   });
   thead.appendChild(headRow);
 
-  // Body
   const tbody = document.createElement("tbody");
   guide.rows.forEach((row) => {
-    const tr   = document.createElement("tr");
-    let cells  = [];
+    const tr = document.createElement("tr");
+    let cells = [];
 
     if (activeSizeCategory === "clothes") {
-      cells = activeUnit === "in"
-        ? [row.size, row.chestIn, row.lengthIn, row.shoulderIn]
-        : [row.size, toCm(row.chestIn), toCm(row.lengthIn), toCm(row.shoulderIn)];
+      cells =
+        activeUnit === "in"
+          ? [row.size, row.chestIn, row.lengthIn, row.shoulderIn]
+          : [row.size, toCm(row.chestIn), toCm(row.lengthIn), toCm(row.shoulderIn)];
     } else {
       cells = [row.eu, row.uk, row.us, activeUnit === "cm" ? row.footCm.toFixed(1) : toIn(row.footCm)];
     }
@@ -441,15 +551,26 @@ function renderSizeTable() {
 /* ════════════════════════════════════════════════════════════════════════
    SHARED HELPERS
    ════════════════════════════════════════════════════════════════════════ */
-function toCm(inches)  { return (inches * 2.54).toFixed(1); }
-function toIn(cm)      { return (cm / 2.54).toFixed(1); }
+function toCm(inches) {
+  return (inches * 2.54).toFixed(1);
+}
 
-function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-function isValidPhone(v) { const d = v.replace(/\D/g, ""); return d.length >= 7 && d.length <= 15; }
+function toIn(cm) {
+  return (cm / 2.54).toFixed(1);
+}
+
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function isValidPhone(v) {
+  const d = v.replace(/\D/g, "");
+  return d.length >= 7 && d.length <= 15;
+}
 
 function getTodayISO() {
   const n = new Date();
-  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
 }
 
 function setFieldError(input, spanId, msg) {
@@ -467,7 +588,7 @@ function clearFieldError(input) {
 
 function setButtonState(btn, loading, label) {
   if (!btn) return;
-  btn.disabled    = loading;
+  btn.disabled = loading;
   btn.textContent = label;
 }
 
