@@ -23,7 +23,7 @@
   };
 
   var CUSTOM_IMAGES = {
-    "men-shadow-hoodie":       "../images/men-shadow-hoodie.svg",
+    "men-shadow-hoodie":       "../images/placeholder.svg",
     "men-dusk-tee":            "../images/men-dusk-tee.svg",
     "men-cargo-trousers":      "../images/men-cargo-trousers.svg",
     "men-heavy-overshirt":     "../images/men-heavy-overshirt.svg",
@@ -226,8 +226,8 @@
 
   function resolveProductImage(product) {
     if (CUSTOM_IMAGES[product.id]) return CUSTOM_IMAGES[product.id];
-    if (product.image && product.image.indexOf("../") === 0) return product.image;
-    return getImageSrc(product);
+    // Fallback to placeholder for missing SVG images
+    return "../images/placeholder.svg";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
