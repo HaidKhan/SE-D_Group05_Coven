@@ -114,7 +114,7 @@ const WOMEN_ACCESSORIES = [
     material: "Vegan Leather / Gold Hardware",
     pricePkr: 2800,
     isNew: true,
-    image: "../images/women-accessories/blush-quilted-cosmetic-pouch.svg",
+    image: "../images/women-accessories/blush-quilted-cosmetic-pouch.jpg",
     alt: "Chic quilted blush-pink vegan leather cosmetic pouch with gold zip",
     colors: ["Blush", "Ivory", "Dusty Rose"],
     description: "Structured quilted pouch in blush vegan leather with a gold-tone zip, charm detail and plush satin lining — fits full-size makeup essentials."
@@ -126,7 +126,7 @@ const WOMEN_ACCESSORIES = [
     material: "Vegan Suede / Blush Satin Ribbon",
     pricePkr: 3500,
     isNew: false,
-    image: "../images/women-accessories/cherry-suede-cosmetic-roll.svg",
+    image: "../images/women-accessories/cherry-suede-cosmetic-roll.jpg",
     alt: "Sleek deep cherry-burgundy vegan suede cosmetic roll tied with blush satin ribbon",
     colors: ["Cherry", "Dark Wine"],
     description: "Luxe travel roll in cherry vegan suede with four brush loops, two zip pockets and a removable blush satin ribbon tie."

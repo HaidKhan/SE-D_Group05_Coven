@@ -20,7 +20,7 @@ const SNEAKERS = [
     name: "Nike Mercurial Superfly CR7",
     category: "Low-Top",
     colorway: "Metallic Gold / White",
-    pricePkr: 38500,
+    pricePkr: 19500,
     sizes: ["6", "7", "8", "9", "10", "11"],
     badge: "CR7 Signature",
     badgeStyle: "cherry",
@@ -34,7 +34,7 @@ const SNEAKERS = [
     name: "Adidas F50 Messi",
     category: "Low-Top",
     colorway: "White / Sky Blue / Gold",
-    pricePkr: 39500,
+    pricePkr: 20000,
     sizes: ["7", "8", "9", "10", "11"],
     badge: "Messi Signature",
     badgeStyle: "cherry",
@@ -48,7 +48,7 @@ const SNEAKERS = [
     name: "Puma Future Neymar Jr.",
     category: "Runners",
     colorway: "Yellow / Orange / Teal Green",
-    pricePkr: 36500,
+    pricePkr: 18500,
     sizes: ["6", "7", "8", "9", "10"],
     badge: "Neymar Signature",
     badgeStyle: "rose",
@@ -62,7 +62,7 @@ const SNEAKERS = [
     name: "Air Jordan 4 Retro Bred",
     category: "High-Top",
     colorway: "Black / Cement Grey / Fire Red",
-    pricePkr: 23500,
+    pricePkr: 18000,
     sizes: ["7", "8", "9", "10"],
     badge: "Classic",
     badgeStyle: "cherry",
@@ -76,7 +76,7 @@ const SNEAKERS = [
     name: "Adidas Green Stripe Runner",
     category: "Lifestyle / Retro Runner",
     colorway: "White / Forest Green / Black",
-    pricePkr: 15500,
+    pricePkr: 10500,
     sizes: ["6", "7", "8", "9", "10", "11"],
     badge: "",
     badgeStyle: "",
@@ -90,7 +90,7 @@ const SNEAKERS = [
     name: "Nike Air Zoom Runner",
     category: "Runners",
     colorway: "Black / Crimson Red",
-    pricePkr: 17800,
+    pricePkr: 12000,
     sizes: ["6", "7", "8", "9", "10", "11"],
     badge: "",
     badgeStyle: "",
@@ -104,7 +104,7 @@ const SNEAKERS = [
     name: "Puma Court Low",
     category: "Court",
     colorway: "White / Volt Yellow / Orange",
-    pricePkr: 16900,
+    pricePkr: 11000,
     sizes: ["6", "7", "8", "9", "10"],
     badge: "",
     badgeStyle: "",
@@ -118,7 +118,7 @@ const SNEAKERS = [
     name: "ASICS FF Blast+ Runner",
     category: "Runners",
     colorway: "Royal Blue / Coral / Lime",
-    pricePkr: 20500,
+    pricePkr: 14500,
     sizes: ["7", "8", "9", "10", "11"],
     badge: "",
     badgeStyle: "",
@@ -126,6 +126,34 @@ const SNEAKERS = [
     alt: "ASICS FF Blast+ running sneaker in royal blue mesh with coral orange midsole and lime accents",
     description:
       "Cushioned road runner featuring royal blue breathable mesh, coral FF Blast+ foam midsole, and lime green outsole details."
+  },
+  {
+    id: "coven-nb-1906r",
+    name: "New Balance 1906R",
+    category: "Lifestyle / Retro Runner",
+    colorway: "Silver Metallic / Sea Salt / New Spruce",
+    pricePkr: 16500,
+    sizes: ["6", "7", "8", "9", "10", "11"],
+    badge: "New",
+    badgeStyle: "rose",
+    image: "../images/sneakers/new-balance-1906r.jpg",
+    alt: "New Balance 1906R retro runner sneaker in Silver Metallic, Sea Salt, and New Spruce",
+    description:
+      "Heritage tech runner crafted with open-weave Sea Salt mesh, metallic silver cage overlays, New Spruce accents, and N-ergy cushioning."
+  },
+  {
+    id: "coven-nb-530",
+    name: "New Balance 530",
+    category: "Lifestyle / Retro Runner",
+    colorway: "White / Silver",
+    pricePkr: 13500,
+    sizes: ["6", "7", "8", "9", "10", "11"],
+    badge: "New",
+    badgeStyle: "rose",
+    image: "../images/sneakers/new-balance-530.jpg",
+    alt: "New Balance 530 classic runner sneaker in White with Metallic Silver accents",
+    description:
+      "Classic 90s running silhouette constructed with lightweight white mesh, metallic silver overlays, and responsive ABZORB cushioning."
   }
 ];
 
@@ -146,6 +174,19 @@ const state = {
   cart: loadFromStorage(CART_STORAGE_KEY, []),
   memberProfile: loadFromStorage(MEMBER_STORAGE_KEY, { name: "", preferredSize: "" })
 };
+
+// Sync cart item prices & details with current catalog
+if (Array.isArray(state.cart)) {
+  state.cart.forEach((entry) => {
+    const prod = SNEAKERS.find((p) => p.id === entry.id);
+    if (prod) {
+      entry.pricePkr = prod.pricePkr;
+      entry.name = prod.name;
+      entry.image = prod.image;
+    }
+  });
+  saveToStorage(CART_STORAGE_KEY, state.cart);
+}
 
 // ---------------------------------------------------------
 // 3. DOM REFERENCES
