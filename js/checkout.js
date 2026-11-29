@@ -240,7 +240,25 @@ checkoutModalConfirm.addEventListener("click", function () {
 });
 
 /* ------------------------------------------------------------------
+   Auto-fill customer details if logged in
+   ------------------------------------------------------------------ */
+function prefillLoggedInCustomer() {
+  try {
+    var raw = localStorage.getItem("coven_user");
+    if (!raw) return;
+    var user = JSON.parse(raw);
+    if (!user) return;
+    if (user.name && !checkoutFullName.value)   checkoutFullName.value = user.name;
+    if (user.email && !checkoutEmail.value)     checkoutEmail.value    = user.email;
+    if (user.phone && !checkoutPhone.value)     checkoutPhone.value    = user.phone;
+    if (user.address && !checkoutAddress.value) checkoutAddress.value  = user.address;
+    if (user.city && !checkoutCity.value)       checkoutCity.value     = user.city;
+  } catch (e) {}
+}
+
+/* ------------------------------------------------------------------
    Re-render summary if cart changes, and run initial render
    ------------------------------------------------------------------ */
 window.addEventListener("cartchange", renderOrderSummary);
+prefillLoggedInCustomer();
 renderOrderSummary();

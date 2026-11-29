@@ -35,9 +35,9 @@
   var CATEGORY_META = {
     men:              { label: "MEN", href: "men.html" },
     women:            { label: "WOMEN", href: "women.html" },
-    accessoriesmen:   { label: "MEN'S ACCESSORIES", href: "shop.html?category=accessoriesmen" },
-    accessorieswomen: { label: "WOMEN'S ACCESSORIES", href: "shop.html?category=accessorieswomen" },
-    sneakers:         { label: "SNEAKERS", href: "shop.html?category=sneakers" }
+    accessoriesmen:   { label: "MEN'S ACCESSORIES", href: "men-accessories.html" },
+    accessorieswomen: { label: "WOMEN'S ACCESSORIES", href: "women-accessories.html" },
+    sneakers:         { label: "SNEAKERS", href: "sneakers.html" }
   };
 
   var COLOUR_SWATCHES = [

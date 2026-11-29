@@ -61,6 +61,12 @@
    Empty state
    ------------------------------------------------------------------ */
 
+.cart-empty-state[hidden],
+.cart-continue-link[hidden],
+.cart-discount-applied-row[hidden] {
+  display: none;
+}
+
 .cart-empty-state {
   display: flex;
   flex-direction: column;
