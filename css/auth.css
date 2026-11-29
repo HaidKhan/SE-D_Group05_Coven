@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Coven Streetwear — Auth Pages Styles (Login & Sign Up)
+   Uses palette & design tokens defined in css/style.css
+   ========================================================================== */
+
+.auth-main {
+  flex: 1;
+  background-color: var(--color-ivory);
+  display: flex;
+  align-items: stretch;
+}
+
+.auth-split {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 156px);
+}
+
+/* ==========================================================================
+   Left Column — Replaceable Product Image Panel
+   ========================================================================== */
+
+.auth-media-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(36, 20, 25, 0.16);
+}
+
+.auth-image-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 7 / 8;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--color-blush-cream);
+  border: 1px solid rgba(36, 20, 25, 0.14);
+  box-shadow: 0 14px 34px rgba(36, 20, 25, 0.08);
+}
+
+/* Decorative corner arcs inspired by the draft sketches */
+.auth-image-frame::before,
+.auth-image-frame::after {
+  content: "";
+  position: absolute;
+  top: -42px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(110, 38, 59, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.auth-image-frame::before {
+  left: -42px;
+}
+
+.auth-image-frame::after {
+  right: -42px;
+}
+
+.auth-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Right Column — Auth Form Panel
+   ========================================================================== */
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-dark-wine);
+}
+
+.auth-subtitle {
+  margin: 0.65rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--color-cherry);
+  letter-spacing: 0.01em;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid rgba(36, 20, 25, 0.26);
+  border-radius: 4px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-group:focus-within {
+  border-color: var(--color-cherry);
+  box-shadow: 0 0 0 3px rgba(110, 38, 59, 0.12);
+}
+
+.input-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.95rem;
+  color: var(--color-cherry);
+  flex-shrink: 0;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.92rem 0.95rem 0.92rem 0.75rem;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-dark-wine);
+}
+
+.auth-input::placeholder {
+  color: rgba(36, 20, 25, 0.55);
+}
+
+.auth-input:focus {
+  outline: none;
+}
+
+.password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.85rem;
+  background: none;
+  border: none;
+  color: rgba(36, 20, 25, 0.6);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--color-cherry);
+}
+
+.auth-status {
+  margin: 0;
+  min-height: 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.auth-status.is-error {
+  color: var(--color-rose-red);
+}
+
+.auth-status.is-success {
+  color: var(--color-cherry);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-dark-wine);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.auth-submit-btn:hover {
+  background-color: var(--color-cherry);
+}
+
+.auth-submit-btn:active {
+  transform: translateY(1px);
+}
+
+.auth-switch-prompt {
+  margin: 1.45rem 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--color-dark-wine);
+}
+
+.auth-switch-link {
+  font-weight: 600;
+  color: var(--color-cherry);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.auth-switch-link:hover {
+  color: var(--color-rose-red);
+}
+
+/* Accessibility utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .auth-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auth-media-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(36, 20, 25, 0.14);
+    padding: 2rem 1.25rem;
+  }
+
+  .auth-image-frame {
+    max-width: 380px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .auth-form-panel {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+}
