@@ -5,39 +5,39 @@
 
 (function () {
   var PRODUCT_ASSETS = {
-    "men-shadow-hoodie": { front: "../Coven Selected Images/Men/hoodie1.webp", back: "../Coven Selected Images/Men/hoodie1.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-cherry-hoodie": { front: "../Coven Selected Images/Men/hoodie2.webp", back: "../Coven Selected Images/Men/hoodie2.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-studio-zip-hoodie": { front: "../Coven Selected Images/Men/hoodie3.webp", back: "../Coven Selected Images/Men/hoodie3.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-dusk-tee": { front: "../Coven Selected Images/Men/tshirt1.webp", back: "../Coven Selected Images/Men/tshirt1back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-archive-tee": { front: "../Coven Selected Images/Men/tshirt2.webp", back: "../Coven Selected Images/Men/tshirt2back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-rose-tee": { front: "../Coven Selected Images/Men/tshirt3.webp", back: "../Coven Selected Images/Men/tshirt3back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-heavy-overshirt": { front: "../Coven Selected Images/Men/jackte1.webp", back: "../Coven Selected Images/Men/jacket1back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-varsity-bomber": { front: "../Coven Selected Images/Men/jacket2.webp", back: "../Coven Selected Images/Men/jacket2back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-workwear-jacket": { front: "../Coven Selected Images/Men/jacket3.webp", back: "../Coven Selected Images/Men/jacket3back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-cargo-trousers": { front: "../Coven Selected Images/Men/pant1.webp", back: "../Coven Selected Images/Men/pant1side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-utility-vest": { front: "../Coven Selected Images/Men/pant2.webp", back: "../Coven Selected Images/Men/pant2side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
-    "men-carpenter-pants": { front: "../Coven Selected Images/Men/pant3.webp", back: "../Coven Selected Images/Men/pant3side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-boxy-hoodie": { front: "../Coven Selected Images/Women/hoodie1.webp", back: "../Coven Selected Images/Women/hoodie1back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-wine-pullover": { front: "../Coven Selected Images/Women/hoodie2.webp", back: "../Coven Selected Images/Women/hoodie2back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-rose-zip-hoodie": { front: "../Coven Selected Images/Women/hoodie3.webp", back: "../Coven Selected Images/Women/hoodie3back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-coven-tee": { front: "../Coven Selected Images/Women/wshirt1.webp", back: "../Coven Selected Images/Women/wshirt1back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-studio-baby-tee": { front: "../Coven Selected Images/Women/shirt2.webp", back: "../Coven Selected Images/Women/shirt2.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-blush-oversized-tee": { front: "../Coven Selected Images/Women/shirt3.webp", back: "../Coven Selected Images/Women/shirt3back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-utility-jacket": { front: "../Coven Selected Images/Women/jacket1.jpg", back: "../Coven Selected Images/Women/jacket1back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-cropped-trench": { front: "../Coven Selected Images/Women/jacket2.webp", back: "../Coven Selected Images/Women/jacket2back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-cherry-bomber": { front: "../Coven Selected Images/Women/jacket3.webp", back: "../Coven Selected Images/Women/jacket3back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-wide-leg-trousers": { front: "../Coven Selected Images/Women/pant1.webp", back: "../Coven Selected Images/Women/pant1side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-cargo-skirt": { front: "../Coven Selected Images/Women/pant2.webp", back: "../Coven Selected Images/Women/pant2side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
-    "women-parachute-pants": { front: "../Coven Selected Images/Women/pant3.webp", back: "../Coven Selected Images/Women/pant3side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" }
+    "men-shadow-hoodie": { front: "../images/Men/hoodie1.webp", back: "../images/Men/hoodie1.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-cherry-hoodie": { front: "../images/Men/hoodie2.webp", back: "../images/Men/hoodie2.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-studio-zip-hoodie": { front: "../images/Men/hoodie3.webp", back: "../images/Men/hoodie3.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-dusk-tee": { front: "../images/Men/tshirt1.webp", back: "../images/Men/tshirt1back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-archive-tee": { front: "../images/Men/tshirt2.webp", back: "../images/Men/tshirt2back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-rose-tee": { front: "../images/Men/tshirt3.webp", back: "../images/Men/tshirt3back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-heavy-overshirt": { front: "../images/Men/jackte1.webp", back: "../images/Men/jacket1back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-varsity-bomber": { front: "../images/Men/jacket2.webp", back: "../images/Men/jacket2back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-workwear-jacket": { front: "../images/Men/jacket3.webp", back: "../images/Men/jacket3back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-cargo-trousers": { front: "../images/Men/pant1.webp", back: "../images/Men/pant1side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-utility-vest": { front: "../images/Men/pant2.webp", back: "../images/Men/pant2side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
+    "men-carpenter-pants": { front: "../images/Men/pant3.webp", back: "../images/Men/pant3side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-boxy-hoodie": { front: "../images/Women/hoodie1.webp", back: "../images/Women/hoodie1back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-wine-pullover": { front: "../images/Women/hoodie2.webp", back: "../images/Women/hoodie2back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-rose-zip-hoodie": { front: "../images/Women/hoodie3.webp", back: "../images/Women/hoodie3back.webp", group: "HOODIES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-coven-tee": { front: "../images/Women/wshirt1.webp", back: "../images/Women/wshirt1back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-studio-baby-tee": { front: "../images/Women/shirt2.webp", back: "../images/Women/shirt2.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-blush-oversized-tee": { front: "../images/Women/shirt3.webp", back: "../images/Women/shirt3back.webp", group: "GRAPHIC TEES", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-utility-jacket": { front: "../images/Women/jacket1.jpg", back: "../images/Women/jacket1back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-cropped-trench": { front: "../images/Women/jacket2.webp", back: "../images/Women/jacket2back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-cherry-bomber": { front: "../images/Women/jacket3.webp", back: "../images/Women/jacket3back.webp", group: "OUTERWEAR", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-wide-leg-trousers": { front: "../images/Women/pant1.webp", back: "../images/Women/pant1side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-cargo-skirt": { front: "../images/Women/pant2.webp", back: "../images/Women/pant2side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" },
+    "women-parachute-pants": { front: "../images/Women/pant3.webp", back: "../images/Women/pant3side.webp", group: "TROUSERS", fabric: "Coven Studio heavyweight cotton blend" }
   };
 
 
   var CATEGORY_META = {
     men:              { label: "MEN", href: "men.html" },
     women:            { label: "WOMEN", href: "women.html" },
-    accessoriesmen:   { label: "MEN'S ACCESSORIES", href: "shop.html?category=accessoriesmen" },
-    accessorieswomen: { label: "WOMEN'S ACCESSORIES", href: "shop.html?category=accessorieswomen" },
-    sneakers:         { label: "SNEAKERS", href: "shop.html?category=sneakers" }
+    accessoriesmen:   { label: "MEN'S ACCESSORIES", href: "men-accessories.html" },
+    accessorieswomen: { label: "WOMEN'S ACCESSORIES", href: "women-accessories.html" },
+    sneakers:         { label: "SNEAKERS", href: "sneakers.html" }
   };
 
   var COLOUR_SWATCHES = [

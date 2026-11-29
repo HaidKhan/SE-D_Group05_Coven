@@ -48,11 +48,21 @@
               </svg>
             </button>
             <ul class="dropdown-menu" id="shopDropdownMenu">
-              <li><a href="shop.html" class="dropdown-link">All Drops</a></li>
-              <li><a href="shop.html?category=hoodies" class="dropdown-link">Hoodies &amp; Fleece</a></li>
-              <li><a href="shop.html?category=tees" class="dropdown-link">Graphic Tees</a></li>
-              <li><a href="shop.html?category=outerwear" class="dropdown-link">Outerwear</a></li>
-              <li><a href="shop.html?category=accessories" class="dropdown-link">Accessories</a></li>
+              <li><a href="men.html" class="dropdown-link">Men</a></li>
+              <li><a href="women.html" class="dropdown-link">Women</a></li>
+              <li class="dropdown-subitem">
+                <button type="button" class="dropdown-subtoggle" aria-expanded="false">
+                  <span>Accessories</span>
+                  <svg class="dropdown-subchevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <ul class="dropdown-submenu">
+                  <li><a href="men-accessories.html" class="dropdown-sublink">Men&rsquo;s Accessories</a></li>
+                  <li><a href="women-accessories.html" class="dropdown-sublink">Women&rsquo;s Accessories</a></li>
+                </ul>
+              </li>
+              <li><a href="sneakers.html" class="dropdown-link">Sneakers</a></li>
             </ul>
           </li>
           <li class="nav-item">
@@ -174,41 +184,60 @@
             </svg>
           </div>
           <h1 class="account-name">
-            <a href="signup.html" id="accountProfileName" class="account-name-link">Muhammad Hassan</a>
+            <span id="accountProfileName" class="account-name-link"></span>
           </h1>
+          <p id="accountProfileEmail" class="account-email"></p>
         </div>
 
         <hr class="account-divider">
 
         <!-- Lower Section -->
         <div class="account-section-body">
-          <div class="account-panel" data-panel="orders">
-            <h2 class="account-section-title">Your order</h2>
-            <div class="order-empty-state">
-              <svg class="order-box-icon" width="56" height="44" viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="4" width="48" height="36" rx="3"/>
-                <line x1="4" y1="16" x2="52" y2="16"/>
-                <line x1="4" y1="28" x2="52" y2="28"/>
-              </svg>
-              <p class="order-empty-text">No order yet</p>
-              <a href="shop.html" class="start-shopping-btn">Start Shopping</a>
-            </div>
+          <!-- My Account Overview -->
+          <div class="account-panel" data-panel="account">
+            <h2 class="account-section-title">Account Details</h2>
+            <div id="accountOverviewGrid" class="account-details-grid"></div>
           </div>
 
+          <!-- My Orders -->
+          <div class="account-panel" data-panel="orders" hidden>
+            <h2 class="account-section-title">Your Orders</h2>
+            <div id="accountOrdersList" class="account-orders-list"></div>
+          </div>
+
+          <!-- Cart Snapshot -->
           <div class="account-panel" data-panel="cart" hidden>
             <h2 class="account-section-title">Cart</h2>
-            <div class="order-empty-state">
-              <p class="order-empty-text">Your cart is currently empty</p>
-              <a href="shop.html" class="start-shopping-btn">Start Shopping</a>
-            </div>
+            <div id="accountCartList" class="account-cart-list"></div>
           </div>
 
+          <!-- Address Book -->
           <div class="account-panel" data-panel="address" hidden>
-            <h2 class="account-section-title">Address book</h2>
-            <div class="order-empty-state">
-              <p class="order-empty-text">No saved addresses yet</p>
-              <a href="shop.html" class="start-shopping-btn">Start Shopping</a>
-            </div>
+            <h2 class="account-section-title">Address Book</h2>
+            <div id="accountAddressCard" class="account-address-card"></div>
+            <form id="accountAddressForm" class="account-address-form" novalidate>
+              <div class="account-form-row">
+                <label for="accountAddrPhone" class="account-form-label">Ph# (11 digits)</label>
+                <input type="tel" id="accountAddrPhone" class="account-form-input" placeholder="03001234567" maxlength="11">
+              </div>
+              <div class="account-form-row">
+                <label for="accountAddrStreet" class="account-form-label">Address</label>
+                <input type="text" id="accountAddrStreet" class="account-form-input" placeholder="House, street, sector or area">
+              </div>
+              <div class="account-form-row">
+                <label for="accountAddrCity" class="account-form-label">City</label>
+                <select id="accountAddrCity" class="account-form-input">
+                  <option value="">Select a city</option>
+                  <option value="Multan">Multan</option>
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Sialkot">Sialkot</option>
+                  <option value="Peshawar">Peshawar</option>
+                  <option value="Rawalpindi">Rawalpindi</option>
+                </select>
+              </div>
+              <p id="accountAddrMsg" class="account-form-msg" aria-live="polite"></p>
+              <button type="submit" class="start-shopping-btn">Save Address</button>
+            </form>
           </div>
         </div>
       </section>
@@ -233,6 +262,8 @@
     </div>
   </footer>
 
+  <script src="../js/products.js"></script>
+  <script src="../js/cart-store.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/account.js"></script>
 </body>

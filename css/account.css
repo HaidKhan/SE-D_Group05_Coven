@@ -214,6 +214,182 @@
   transform: translateY(1px);
 }
 
+/* Account details, orders & address book cards */
+.account-email {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-cherry);
+}
+
+.account-details-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.account-detail-card {
+  background-color: var(--color-blush-cream);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.account-detail-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-cherry);
+}
+
+.account-detail-value {
+  font-size: 0.96rem;
+  color: var(--color-dark-wine);
+  word-break: break-word;
+}
+
+.account-orders-list,
+.account-cart-list {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.account-order-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(36, 20, 25, 0.14);
+  padding: 1.25rem;
+}
+
+.account-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(36, 20, 25, 0.1);
+}
+
+.account-order-number {
+  color: var(--color-dark-wine);
+  font-size: 1rem;
+  margin-right: 0.65rem;
+}
+
+.account-order-date {
+  font-size: 0.82rem;
+  color: rgba(36, 20, 25, 0.6);
+}
+
+.account-order-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: #2d7a4f;
+  color: #ffffff;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.account-order-items {
+  list-style: none;
+  margin: 0.85rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.account-order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-dark-wine);
+}
+
+.account-order-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(36, 20, 25, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.account-order-meta {
+  font-size: 0.82rem;
+  color: rgba(36, 20, 25, 0.68);
+}
+
+.account-order-total {
+  color: var(--color-cherry);
+  font-size: 0.98rem;
+}
+
+.account-address-card {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.account-address-empty {
+  font-size: 0.9rem;
+  color: rgba(36, 20, 25, 0.7);
+}
+
+.account-address-line {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-dark-wine);
+}
+
+.account-address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 480px;
+}
+
+.account-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.account-form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-dark-wine);
+}
+
+.account-form-input {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(36, 20, 25, 0.25);
+  background-color: #ffffff;
+  color: var(--color-dark-wine);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.account-form-msg {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.account-form-msg.is-error {
+  color: #c62828;
+}
+
+.account-form-msg.is-success {
+  color: #2d7a4f;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */

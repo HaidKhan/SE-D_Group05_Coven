@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Coven Streetwear — Checkout Page Styles  (css/checkout.css)
+   Owner: Haid (26-3163)
+   Rules:
+   • Never restyle header, nav, footer, body or :root.
+   • Every class/id starts with "checkout-" to avoid collisions.
+   • Uses only colour and font variables already defined in css/style.css.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Page layout
+   ------------------------------------------------------------------ */
+
+.checkout-main {
+  flex: 1;
+  padding: 2.5rem 2rem;
+}
+
+.checkout-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Left-aligned page heading */
+.checkout-heading-row {
+  text-align: left;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(36, 20, 25, 0.1);
+  padding-bottom: 1.25rem;
+}
+
+.checkout-page-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-dark-wine);
+  margin: 0;
+  text-align: left;
+}
+
+/* Two-column layout: form (left) + Order Total (right) */
+.checkout-layout {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.checkout-form-section {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------
+   Checkout form
+   ------------------------------------------------------------------ */
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Label + inline red error ("required" or "enter 11 digits") */
+.checkout-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.checkout-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-dark-wine);
+}
+
+.checkout-field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c62828;
+}
+
+.checkout-input,
+.checkout-select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(36, 20, 25, 0.25);
+  background-color: #ffffff;
+  color: var(--color-dark-wine);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color var(--transition-fast);
+}
+
+.checkout-input:focus,
+.checkout-select:focus {
+  outline: 2px solid var(--color-cherry);
+  outline-offset: -1px;
+}
+
+.checkout-input--invalid,
+.checkout-select--invalid {
+  border-color: #c62828;
+}
+
+/* City + Payment Method horizontally in the same row */
+.checkout-row-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ------------------------------------------------------------------
+   Form action buttons & form-level error
+   ------------------------------------------------------------------ */
+
+.checkout-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.checkout-btn-primary {
+  padding: 0.9rem 2rem;
+  background-color: var(--color-dark-wine);
+  color: var(--color-ivory);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.checkout-btn-primary:hover {
+  background-color: var(--color-cherry);
+}
+
+.checkout-btn-secondary {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  background-color: transparent;
+  color: var(--color-dark-wine);
+  border: 1px solid var(--color-dark-wine);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.checkout-btn-secondary:hover {
+  background-color: var(--color-blush-cream);
+  color: var(--color-cherry);
+}
+
+.checkout-form-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #c62828;
+  min-height: 1.25em;
+}
+
+/* ------------------------------------------------------------------
+   Right column: Order Total summary panel
+   ------------------------------------------------------------------ */
+
+.checkout-summary-panel {
+  width: 360px;
+  flex-shrink: 0;
+  background-color: var(--color-blush-cream);
+  padding: 1.75rem;
+  position: sticky;
+  top: 90px;
+}
+
+/* Subtotal directly in front of the Order Total title */
+.checkout-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.checkout-summary-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-dark-wine);
+  margin: 0;
+}
+
+.checkout-header-subtotal {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-cherry);
+}
+
+.checkout-items-count {
+  font-size: 0.85rem;
+  color: rgba(36, 20, 25, 0.7);
+  margin: 0 0 1rem;
+}
+
+.checkout-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.checkout-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-dark-wine);
+}
+
+.checkout-item-meta {
+  color: rgba(36, 20, 25, 0.65);
+  font-size: 0.78rem;
+}
+
+.checkout-item-cost {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.checkout-empty-note {
+  font-size: 0.86rem;
+  color: var(--color-cherry);
+  margin: 0;
+}
+
+.checkout-summary-divider {
+  height: 1px;
+  background-color: rgba(36, 20, 25, 0.15);
+  margin: 0.9rem 0;
+}
+
+.checkout-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.checkout-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--color-dark-wine);
+}
+
+.checkout-discount-row {
+  color: var(--color-cherry);
+  font-weight: 600;
+}
+
+.checkout-total-row {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-dark-wine);
+}
+
+/* ------------------------------------------------------------------
+   Confirmation Popup Modal
+   ------------------------------------------------------------------ */
+
+.checkout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(36, 20, 25, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 300;
+}
+
+.checkout-modal-backdrop[hidden] {
+  display: none;
+}
+
+.checkout-modal {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(36, 20, 25, 0.16);
+  padding: 2rem;
+  box-shadow: 0 18px 40px rgba(36, 20, 25, 0.25);
+}
+
+.checkout-modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-dark-wine);
+  margin: 0 0 1.25rem;
+}
+
+.checkout-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: var(--color-blush-cream);
+  margin-bottom: 1.5rem;
+}
+
+.checkout-modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--color-dark-wine);
+}
+
+.checkout-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.85rem;
+}
+
+.checkout-modal-btn {
+  padding: 0.7rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--color-dark-wine);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.checkout-modal-cancel {
+  background-color: transparent;
+  color: var(--color-dark-wine);
+}
+
+.checkout-modal-cancel:hover {
+  background-color: var(--color-blush-cream);
+}
+
+.checkout-modal-confirm {
+  background-color: #2d7a4f;
+  border-color: #2d7a4f;
+  color: #ffffff;
+}
+
+.checkout-modal-confirm:hover {
+  background-color: #245f3e;
+  border-color: #245f3e;
+}
+
+/* ------------------------------------------------------------------
+   Responsive breakpoints
+   ------------------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .checkout-main {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .checkout-layout {
+    flex-direction: column;
+  }
+
+  .checkout-summary-panel {
+    width: 100%;
+    position: static;
+  }
+}
+
+@media (max-width: 540px) {
+  .checkout-row-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .checkout-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkout-btn-primary,
+  .checkout-btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}

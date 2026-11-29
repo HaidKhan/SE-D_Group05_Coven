@@ -1,13 +1,48 @@
 /* ==========================================================================
    Coven Streetwear — Auth Page Interactions (Login & Sign Up)
-   Kept separate from js/main.js so shared scripts remain untouched.
+   Uses localStorage ("coven_accounts" and "coven_user") for local accounts.
    ========================================================================== */
+
+var COVEN_ACCOUNTS_KEY = "coven_accounts";
+var COVEN_USER_KEY     = "coven_user";
 
 document.addEventListener("DOMContentLoaded", () => {
   initPasswordToggles();
   initLoginForm();
   initSignupForm();
 });
+
+function loadAccounts() {
+  try {
+    const raw = localStorage.getItem(COVEN_ACCOUNTS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAccounts(accounts) {
+  try {
+    localStorage.setItem(COVEN_ACCOUNTS_KEY, JSON.stringify(accounts));
+  } catch {
+    // Ignore storage failures in restricted contexts
+  }
+}
+
+function saveUserSession(userObj) {
+  try {
+    localStorage.setItem(COVEN_USER_KEY, JSON.stringify({
+      name:    userObj.name || "",
+      email:   userObj.email || "",
+      phone:   userObj.phone || "",
+      address: userObj.address || "",
+      city:    userObj.city || ""
+    }));
+  } catch {
+    // Ignore storage failures in restricted contexts
+  }
+}
 
 function initPasswordToggles() {
   const toggleButtons = document.querySelectorAll("[data-password-toggle]");
@@ -60,7 +95,28 @@ function initLoginForm() {
       return;
     }
 
+    const accounts = loadAccounts();
+    const account = accounts.find(
+      (acc) => acc && acc.email && acc.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!account) {
+      setAuthStatus(statusEl, "No account found with this email. Please sign up first.", false);
+      emailInput.focus();
+      return;
+    }
+
+    if (account.password !== password) {
+      setAuthStatus(statusEl, "Incorrect password. Please try again.", false);
+      passwordInput.focus();
+      return;
+    }
+
+    saveUserSession(account);
     setAuthStatus(statusEl, "Welcome back! Signing you in...", true);
+    window.setTimeout(() => {
+      window.location.href = "account.html";
+    }, 350);
   });
 }
 
@@ -106,18 +162,33 @@ function initSignupForm() {
       return;
     }
 
-    saveUserSession(fullName, email);
+    const accounts = loadAccounts();
+    const exists = accounts.some(
+      (acc) => acc && acc.email && acc.email.toLowerCase() === email.toLowerCase()
+    );
+    if (exists) {
+      setAuthStatus(statusEl, "An account with this email already exists. Please log in.", false);
+      emailInput.focus();
+      return;
+    }
+
+    const newAccount = {
+      name: fullName,
+      email: email,
+      password: password,
+      phone: "",
+      address: "",
+      city: "",
+      createdAt: new Date().toISOString()
+    };
+
+    accounts.push(newAccount);
+    saveAccounts(accounts);
+    saveUserSession(newAccount);
+
     setAuthStatus(statusEl, "Account created! Welcome to Coven.", true);
     window.setTimeout(() => {
       window.location.href = "account.html";
     }, 450);
   });
-}
-
-function saveUserSession(name, email) {
-  try {
-    localStorage.setItem("coven_user", JSON.stringify({ name, email }));
-  } catch {
-    // Ignore storage failures in restricted contexts
-  }
 }

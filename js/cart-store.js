@@ -36,9 +36,10 @@
 /* ------------------------------------------------------------------
    Constants
    ------------------------------------------------------------------ */
-var CART_KEY      = "covenCart";       // localStorage key for cart items
-var ORDER_KEY     = "covenLastOrder";  // localStorage key for last placed order
-var DISCOUNT_KEY  = "covenDiscount";   // localStorage key for active discount code
+var CART_KEY          = "covenCart";       // localStorage key for cart items
+var ORDER_KEY         = "covenLastOrder";  // localStorage key for last placed order
+var ORDER_HISTORY_KEY = "covenOrders";     // localStorage key for saved order history
+var DISCOUNT_KEY      = "covenDiscount";   // localStorage key for active discount code
 var MAX_QTY       = 10;                // maximum quantity per line item
 var DELIVERY_FEE  = 250;               // flat delivery fee in PKR
 var DISCOUNT_CODE = "COVEN10";         // the one valid discount code
@@ -347,9 +348,19 @@ function placeOrder(customer) {
     return { ok: false, message: "Your cart is empty." };
   }
 
+  var activeUserEmail = "";
+  try {
+    var rawUser = localStorage.getItem("coven_user");
+    if (rawUser) {
+      var parsedUser = JSON.parse(rawUser);
+      if (parsedUser && parsedUser.email) activeUserEmail = parsedUser.email;
+    }
+  } catch (e) {}
+
   var order = {
     orderNumber: "CVN-" + (1000 + Math.floor(Math.random() * 9000)),
     date:        new Date().toISOString(),
+    userEmail:   activeUserEmail || (customer && customer.email ? customer.email : ""),
     items:       getCartDetails(),
     totals:      getCartTotals(),
     customer:    customer || {}
@@ -357,6 +368,41 @@ function placeOrder(customer) {
 
   try {
     localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+
+    // Append to persistent local order history
+    var rawHistory = localStorage.getItem(ORDER_HISTORY_KEY);
+    var history = rawHistory ? JSON.parse(rawHistory) : [];
+    if (!Array.isArray(history)) history = [];
+    history.unshift(order);
+    localStorage.setItem(ORDER_HISTORY_KEY, JSON.stringify(history));
+
+    // If a user is logged in, save their latest shipping info into their address book
+    if (activeUserEmail && customer) {
+      var rawUserNow = localStorage.getItem("coven_user");
+      if (rawUserNow) {
+        var userObj = JSON.parse(rawUserNow);
+        userObj.phone   = customer.phone   || userObj.phone   || "";
+        userObj.address = customer.address || userObj.address || "";
+        userObj.city    = customer.city    || userObj.city    || "";
+        localStorage.setItem("coven_user", JSON.stringify(userObj));
+      }
+      var rawAccounts = localStorage.getItem("coven_accounts");
+      if (rawAccounts) {
+        var accounts = JSON.parse(rawAccounts);
+        if (Array.isArray(accounts)) {
+          accounts = accounts.map(function (acc) {
+            if (acc && acc.email && acc.email.toLowerCase() === activeUserEmail.toLowerCase()) {
+              acc.phone   = customer.phone   || acc.phone   || "";
+              acc.address = customer.address || acc.address || "";
+              acc.city    = customer.city    || acc.city    || "";
+            }
+            return acc;
+          });
+          localStorage.setItem("coven_accounts", JSON.stringify(accounts));
+        }
+      }
+    }
+
     localStorage.removeItem(CART_KEY);
     localStorage.removeItem(DISCOUNT_KEY);
   } catch (e) {
@@ -377,5 +423,34 @@ function getLastOrder() {
     return raw ? JSON.parse(raw) : null;
   } catch (e) {
     return null;
+  }
+}
+
+/* ------------------------------------------------------------------
+   getOrderHistory(email)
+   Returns all saved orders (newest first). If email is provided,
+   returns orders matching that user's email (or customer.email).
+   ------------------------------------------------------------------ */
+function getOrderHistory(email) {
+  try {
+    var raw = localStorage.getItem(ORDER_HISTORY_KEY);
+    var list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) list = [];
+
+    // Fallback: include covenLastOrder if history was empty
+    var last = getLastOrder();
+    if (last && !list.some(function (o) { return o && o.orderNumber === last.orderNumber; })) {
+      list.unshift(last);
+    }
+
+    if (!email) return list;
+    var target = String(email).trim().toLowerCase();
+    return list.filter(function (o) {
+      if (!o) return false;
+      var oe = (o.userEmail || (o.customer && o.customer.email) || "").trim().toLowerCase();
+      return oe === target;
+    });
+  } catch (e) {
+    return [];
   }
 }

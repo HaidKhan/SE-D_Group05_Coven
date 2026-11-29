@@ -2,130 +2,26 @@
    Coven Streetwear — Home Page Logic
    Most Selling section: category sorting (Men / Women / Sneakers),
    localStorage view tracking, and dynamic top-3 product card rendering.
-
-   Synced with teammate collection branches:
-   • Branch i263187 → pages/men.html, pages/women.html, pages/productpage.html
-   • Branch i263201 → pages/sneakers.html
+   Reads product data from js/products.js (PRODUCTS).
    ========================================================================== */
 
-const PRODUCTS = {
-  men: [
-    {
-      id:       "men-shadow-hoodie",
-      name:     "Shadow Hoodie",
-      price:    "PKR 7,500",
-      image:    "Coven Selected Images/Men/hoodie1.webp",
-      fallback: "images/hero-men.svg",
-      href:     "pages/productpage.html?id=men-shadow-hoodie",
-      badge:    "Best Seller",
-    },
-    {
-      id:       "men-heavy-overshirt",
-      name:     "Heavy Overshirt",
-      price:    "PKR 8,500",
-      image:    "Coven Selected Images/Men/jackte1.webp",
-      fallback: "images/hero-men.svg",
-      href:     "pages/productpage.html?id=men-heavy-overshirt",
-      badge:    "Top Pick",
-    },
-    {
-      id:       "men-dusk-tee",
-      name:     "Dusk Graphic Tee",
-      price:    "PKR 3,200",
-      image:    "Coven Selected Images/Men/tshirt1.webp",
-      fallback: "images/hero-men.svg",
-      href:     "pages/productpage.html?id=men-dusk-tee",
-      badge:    "",
-    },
-    {
-      id:       "men-cargo-trousers",
-      name:     "Cargo Trousers",
-      price:    "PKR 6,800",
-      image:    "Coven Selected Images/Men/pant1.webp",
-      fallback: "images/hero-men.svg",
-      href:     "pages/productpage.html?id=men-cargo-trousers",
-      badge:    "",
-    },
-  ],
-
-  women: [
-    {
-      id:       "women-boxy-hoodie",
-      name:     "Boxy Hoodie",
-      price:    "PKR 7,200",
-      image:    "Coven Selected Images/Women/hoodie1.webp",
-      fallback: "images/hero-women.svg",
-      href:     "pages/productpage.html?id=women-boxy-hoodie",
-      badge:    "Best Seller",
-    },
-    {
-      id:       "women-utility-jacket",
-      name:     "Utility Jacket",
-      price:    "PKR 11,500",
-      image:    "Coven Selected Images/Women/jacket1.jpg",
-      fallback: "images/hero-women.svg",
-      href:     "pages/productpage.html?id=women-utility-jacket",
-      badge:    "Top Pick",
-    },
-    {
-      id:       "women-coven-tee",
-      name:     "Coven Logo Tee",
-      price:    "PKR 2,900",
-      image:    "Coven Selected Images/Women/wshirt1.webp",
-      fallback: "images/hero-women.svg",
-      href:     "pages/productpage.html?id=women-coven-tee",
-      badge:    "",
-    },
-    {
-      id:       "women-wide-leg-trousers",
-      name:     "Wide-Leg Trousers",
-      price:    "PKR 6,500",
-      image:    "Coven Selected Images/Women/pant1.webp",
-      fallback: "images/hero-women.svg",
-      href:     "pages/productpage.html?id=women-wide-leg-trousers",
-      badge:    "",
-    },
-  ],
-
-  sneakers: [
-    {
-      id:       "coven-apex-low",
-      name:     "Nike Mercurial Superfly CR7",
-      price:    "PKR 38,500",
-      image:    "images/sneakers/sneaker-apex-low.png",
-      fallback: "images/hero-sneakers.svg",
-      href:     "pages/sneakers.html",
-      badge:    "CR7 Signature",
-    },
-    {
-      id:       "coven-nocturne-high",
-      name:     "Adidas F50 Messi",
-      price:    "PKR 39,500",
-      image:    "images/sneakers/sneaker-nocturne-high.png",
-      fallback: "images/hero-sneakers.svg",
-      href:     "pages/sneakers.html",
-      badge:    "Messi Signature",
-    },
-    {
-      id:       "coven-velvet-runner",
-      name:     "Puma Future Neymar Jr.",
-      price:    "PKR 36,500",
-      image:    "images/sneakers/sneaker-velvet-runner.png",
-      fallback: "images/hero-sneakers.svg",
-      href:     "pages/sneakers.html",
-      badge:    "Neymar Signature",
-    },
-    {
-      id:       "coven-monolith-chunky",
-      name:     "Air Jordan 4 Retro Bred",
-      price:    "PKR 23,500",
-      image:    "images/sneakers/sneaker-monolith-chunky.png",
-      fallback: "images/hero-sneakers.svg",
-      href:     "pages/sneakers.html",
-      badge:    "Classic",
-    },
-  ],
-};
+function getHomeCategoryItems(category) {
+  if (typeof getProductsByCategory !== "function") return [];
+  const fallbackMap = {
+    men: "images/hero-men.svg",
+    women: "images/hero-women.svg",
+    sneakers: "images/hero-sneakers.svg"
+  };
+  return getProductsByCategory(category).map((p) => ({
+    id: p.id,
+    name: p.name,
+    price: formatPrice(p.price),
+    image: getImageSrc(p),
+    fallback: fallbackMap[category] || "images/placeholder.svg",
+    href: getProductUrl(p.id),
+    badge: p.badge || (p.featured ? "Best Seller" : "")
+  }));
+}
 
 const VIEWS_KEY = "coven_product_views";
 let activeCategory = "men";
@@ -163,7 +59,7 @@ function initSortTabs() {
 }
 
 function setActiveCategory(category) {
-  if (!PRODUCTS[category]) return;
+  if (!getHomeCategoryItems(category).length) return;
   activeCategory = category;
 
   document.querySelectorAll(".sort-tab").forEach((t) => {
@@ -268,7 +164,7 @@ function getViewStore() {
 
 function getSortedByViews(category) {
   const views = getViewStore();
-  const items = [...(PRODUCTS[category] || [])];
+  const items = getHomeCategoryItems(category);
 
   items.sort((a, b) => {
     const va = views[a.id] || 0;

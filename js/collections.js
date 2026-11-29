@@ -79,7 +79,7 @@
       if (!grid) return;
       grid.innerHTML = products.map(function (product) {
         var key = EDIT_BY_ID[product.id] || "all";
-        var image = "../Coven Selected Images/" + imageFolder + "/" + PRODUCT_IMAGES[product.id];
+        var image = getImageSrc(product);
         var featured = product.featured ? '<span class="product-featured-badge">Featured</span>' : "";
         return '<article class="product-card" data-edit="' + key + '">' +
           '<a href="' + getProductUrl(product.id) + '" class="product-card-link" aria-label="' + product.name + ' — ' + formatPrice(product.price) + '">' +
@@ -107,9 +107,12 @@
 
       var visibleCount = 0;
       grid.querySelectorAll(".product-card").forEach(function (card) {
-        var visible = activeEdit === "all" || card.getAttribute("data-edit") === activeEdit;
-        card.hidden = !visible;
-        if (visible) visibleCount++;
+        var isAll = activeEdit === "all";
+        var matches = card.getAttribute("data-edit") === activeEdit;
+        card.hidden = false;
+        card.classList.toggle("is-filter-dimmed", !isAll && !matches);
+        card.classList.toggle("is-filter-active", !isAll && matches);
+        if (isAll || matches) visibleCount++;
       });
 
       if (count) {
