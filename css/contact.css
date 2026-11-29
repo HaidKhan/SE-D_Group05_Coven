@@ -18,6 +18,7 @@
   width: 100%;
   height: clamp(220px, 34vw, 380px);
   object-fit: cover;
+  object-position: center;
   border: 2px solid var(--color-dark-wine);
   border-radius: 2px;
 }
