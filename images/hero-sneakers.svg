@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#241419"/>
+      <stop offset="100%" stop-color="#3c1a25"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="720" fill="url(#sg)"/>
+  <rect x="28" y="28" width="424" height="664" fill="none" stroke="#B64D61" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="240" y="310" text-anchor="middle" fill="#FAF3EA" font-family="Playfair Display,serif" font-size="52" font-weight="700">SNEAKERS</text>
+  <line x1="120" y1="330" x2="360" y2="330" stroke="#B64D61" stroke-width="2"/>
+  <text x="240" y="368" text-anchor="middle" fill="#E9D5CC" font-family="DM Sans,Arial,sans-serif" font-size="13" letter-spacing="5">COLLECTION</text>
+  <text x="240" y="660" text-anchor="middle" fill="#E9D5CC" fill-opacity="0.5" font-family="DM Sans,Arial,sans-serif" font-size="11" letter-spacing="2">REPLACE WITH PHOTO</text>
+</svg>

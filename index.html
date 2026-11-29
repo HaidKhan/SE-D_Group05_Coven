@@ -1,1 +1,220 @@
-e.g
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>coven. — Heavyweight Streetwear Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SHARED TOP NAVIGATION BAR
+       ═══════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" aria-label="Coven Home">coven.</a>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle"
+        aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link active" aria-current="page">HOME</a>
+          </li>
+          <li class="nav-item nav-dropdown">
+            <button type="button" class="nav-link dropdown-toggle" id="shopDropdownBtn"
+              aria-expanded="false" aria-controls="shopDropdownMenu">
+              SHOP
+              <svg class="chevron-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="dropdown-menu" id="shopDropdownMenu">
+              <li><a href="pages/shop.html"                        class="dropdown-link">All Drops</a></li>
+              <li><a href="pages/shop.html?category=hoodies"       class="dropdown-link">Hoodies &amp; Fleece</a></li>
+              <li><a href="pages/shop.html?category=tees"          class="dropdown-link">Graphic Tees</a></li>
+              <li><a href="pages/shop.html?category=outerwear"     class="dropdown-link">Outerwear</a></li>
+              <li><a href="pages/shop.html?category=accessories"   class="dropdown-link">Accessories</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="pages/about.html"   class="nav-link">ABOUT</a>
+          </li>
+          <li class="nav-item">
+            <a href="pages/contact.html" class="nav-link">CONTACT</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="action-divider" aria-hidden="true"></span>
+        <button type="button" class="icon-btn" id="searchToggleBtn"
+          aria-label="Search store" aria-expanded="false" aria-controls="searchBarPanel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </button>
+        <a href="pages/account.html" class="icon-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+          </svg>
+        </a>
+        <a href="pages/cart.html" class="icon-btn cart-btn" aria-label="Shopping cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.3"/>
+            <circle cx="18" cy="20" r="1.3"/>
+            <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1L21 7H6"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchBarPanel" hidden>
+      <form class="search-form" action="pages/shop.html" method="get" role="search">
+        <input type="search" name="q" class="search-input"
+          placeholder="Search hoodies, tees, outerwear..." aria-label="Search Coven products">
+        <button type="submit" class="search-submit">SEARCH</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════ -->
+  <main class="home-main">
+
+    <!-- ── Three Vertical Collection Photos ──────────────────── -->
+    <section class="collections-strip" aria-label="Shop by collection">
+      <div class="collections-container">
+
+        <a href="pages/men.html" class="collection-card" id="collectionMen"
+           aria-label="Shop Men's Collection">
+          <div class="collection-img-wrap">
+            <img src="images/hero-men.jpg"
+                 alt="Men's Collection — Coven Streetwear heavyweight essentials"
+                 class="collection-img" loading="eager">
+          </div>
+          <div class="collection-label">
+            <span class="collection-name">Men</span>
+            <span class="collection-cta">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="pages/women.html" class="collection-card collection-card--center" id="collectionWomen"
+           aria-label="Shop Women's Collection">
+          <div class="collection-img-wrap">
+            <img src="images/hero-women.jpg"
+                 alt="Women's Collection — Coven Streetwear relaxed silhouettes"
+                 class="collection-img" loading="eager">
+          </div>
+          <div class="collection-label">
+            <span class="collection-name">Women</span>
+            <span class="collection-cta">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="pages/sneakers.html" class="collection-card" id="collectionSneakers"
+           aria-label="Shop Sneakers Collection">
+          <div class="collection-img-wrap">
+            <img src="images/hero-sneakers.jpg"
+                 alt="Sneakers Collection — Coven Streetwear kicks"
+                 class="collection-img" loading="eager">
+          </div>
+          <div class="collection-label">
+            <span class="collection-name">Sneakers</span>
+            <span class="collection-cta">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ── Most Selling / Trending Section ───────────────────── -->
+    <section class="trending-section" aria-labelledby="trendingHeading">
+      <div class="trending-container">
+
+        <div class="trending-header">
+          <h2 id="trendingHeading" class="trending-title">Most Selling</h2>
+
+          <!-- Sorting tabs: Men / Women / Sneakers -->
+          <div class="sort-tabs" role="tablist" aria-label="Filter most selling by category">
+            <button type="button" class="sort-tab active" role="tab"
+              aria-selected="true" data-category="men">
+              Men
+            </button>
+            <button type="button" class="sort-tab" role="tab"
+              aria-selected="false" data-category="women">
+              Women
+            </button>
+            <button type="button" class="sort-tab" role="tab"
+              aria-selected="false" data-category="sneakers">
+              Sneakers
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards rendered by home.js -->
+        <div class="trending-grid" id="trendingGrid" aria-live="polite" aria-label="Most selling products">
+          <!-- Populated by home.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SHARED BOTTOM FOOTER BAR
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <a href="index.html" class="footer-logo" aria-label="Coven Home">coven.</a>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="pages/contact.html" class="footer-link">CONTACT US</a>
+        <a href="pages/about.html"   class="footer-link">ABOUT US</a>
+      </nav>
+      <div class="footer-social">
+        <span class="follow-label">FOLLOW</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-link">INSTAGRAM</a>
+        <a href="https://www.facebook.com/"  target="_blank" rel="noopener noreferrer" class="footer-link">FACEBOOK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
