@@ -183,6 +183,7 @@
   align-items: center;
   gap: 0.25rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -415,6 +416,11 @@
   font-weight: 700;
   color: var(--color-dark-wine);
   line-height: 1.25;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.ma-card__name:hover {
+  color: var(--color-cherry);
 }
 .ma-card__desc {
   margin: 0;
@@ -578,6 +584,29 @@
   .ma-hero { min-height: 100svh; }
   .ma-hero__content { padding-top: 14vh; }
   .ma-hero__sub { font-size: 0.95rem; }
+  .ma-toolbar__right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .ma-search-wrap,
+  .ma-search-input,
+  .ma-select-wrap,
+  .ma-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .ma-cats {
+    top: 66px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ma-hero__content .ma-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 400px) {

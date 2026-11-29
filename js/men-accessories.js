@@ -295,9 +295,10 @@ function renderGrid() {
       placeholder.classList.add("is-visible");
     });
 
-    // Quick view triggers (image button + chip)
+    // Quick view triggers (image button + chip + title)
     card.querySelector(".ma-card__img-btn").addEventListener("click", () => openQV(p.id));
     card.querySelector(".ma-card__qv").addEventListener("click", () => openQV(p.id));
+    card.querySelector(".ma-card__name").addEventListener("click", () => openQV(p.id));
 
     // Add to cart
     card.querySelector(".ma-card__add").addEventListener("click", () => addToCart(p.id));
@@ -336,8 +337,8 @@ function removeItem(id) {
 }
 
 function totals() {
-  const count    = state.cart.reduce((s,x) => s + x.qty, 0);
-  const subtotal = state.cart.reduce((s,x) => s + x.price * x.qty, 0);
+  const count    = state.cart.reduce((s,x) => s + (Number(x.qty || x.quantity) || 1), 0);
+  const subtotal = state.cart.reduce((s,x) => s + (Number(x.price || x.pricePkr) || 0) * (Number(x.qty || x.quantity) || 1), 0);
   const ship     = subtotal === 0 ? 0 : subtotal >= FREE_SHIP ? 0 : SHIP_FEE;
   const total    = subtotal + ship;
   const toFree   = Math.max(0, FREE_SHIP - subtotal);
@@ -448,6 +449,8 @@ function closeAll() {
   closeDrawer();
   [qvModal, contactModal, accountModal].forEach(m => closeModal(m));
   if (!shopDDMenu.hidden) { shopDDMenu.hidden = true; shopDDBtn.setAttribute("aria-expanded","false"); }
+  primaryNav.classList.remove("primary-nav--open");
+  mobMenuBtn.setAttribute("aria-expanded", "false");
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -550,6 +553,10 @@ document.addEventListener("click", e => {
   if (!shopDDMenu.hidden && !e.target.closest(".nav-item-dropdown")) {
     shopDDMenu.hidden = true; shopDDBtn.setAttribute("aria-expanded","false");
   }
+  if (primaryNav.classList.contains("primary-nav--open") && !e.target.closest(".primary-nav") && !e.target.closest(".mobile-menu-btn")) {
+    primaryNav.classList.remove("primary-nav--open");
+    mobMenuBtn.setAttribute("aria-expanded", "false");
+  }
 });
 
 /* Mobile menu */
@@ -592,7 +599,9 @@ accountForm.addEventListener("submit", e => {
   e.preventDefault();
   const name = document.getElementById("member-name").value.trim();
   if (name.length < 2) { accountErrorEl.textContent = "Please enter your name."; return; }
-  state.member = { name }; save(MEMBER_KEY, state.member);
+  const existing = load(MEMBER_KEY, {});
+  state.member = { ...existing, name };
+  save(MEMBER_KEY, state.member);
   closeModal(accountModal); toast(`Profile saved for ${name}.`);
 });
 

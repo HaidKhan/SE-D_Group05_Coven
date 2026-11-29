@@ -540,8 +540,11 @@ function clearCart() {
 }
 
 function calculateCartTotals() {
-  const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = state.cart.reduce((sum, item) => sum + item.pricePkr * item.quantity, 0);
+  const totalCount = state.cart.reduce((sum, item) => sum + (Number(item.quantity || item.qty) || 1), 0);
+  const subtotal = state.cart.reduce(
+    (sum, item) => sum + (Number(item.pricePkr || item.price) || 0) * (Number(item.quantity || item.qty) || 1),
+    0
+  );
   const shipping =
     subtotal === 0 ? 0 : subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_PKR;
   const total = subtotal + shipping;
@@ -780,6 +783,8 @@ function closeAllOverlays() {
     shopDropdownMenu.hidden = true;
     shopDropdownBtn.setAttribute("aria-expanded", "false");
   }
+  primaryNav.classList.remove("primary-nav--open");
+  mobileMenuBtn.setAttribute("aria-expanded", "false");
 }
 
 // ---------------------------------------------------------
@@ -893,6 +898,10 @@ document.addEventListener("click", (event) => {
   if (!shopDropdownMenu.hidden && !event.target.closest(".nav-item-dropdown")) {
     shopDropdownMenu.hidden = true;
     shopDropdownBtn.setAttribute("aria-expanded", "false");
+  }
+  if (primaryNav.classList.contains("primary-nav--open") && !event.target.closest(".primary-nav") && !event.target.closest(".mobile-menu-btn")) {
+    primaryNav.classList.remove("primary-nav--open");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
   }
 });
 

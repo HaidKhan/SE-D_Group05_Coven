@@ -193,6 +193,7 @@
   align-items: center;
   gap: 0.25rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -425,6 +426,11 @@
   font-weight: 700;
   color: var(--color-dark-wine);
   line-height: 1.25;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.wa-card__name:hover {
+  color: var(--color-cherry);
 }
 .wa-card__desc {
   margin: 0;
@@ -590,6 +596,29 @@
   .wa-hero__img { object-position: 58% 18%; }
   .wa-hero__content { padding-top: 8vh; padding-bottom: 8vh; }
   .wa-hero__sub { font-size: 0.95rem; }
+  .wa-toolbar__right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .wa-search-wrap,
+  .wa-search-input,
+  .wa-select-wrap,
+  .wa-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .wa-cats {
+    top: 66px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wa-hero__content .wa-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 400px) {
