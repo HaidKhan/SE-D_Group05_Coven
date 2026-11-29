@@ -8,7 +8,7 @@ Coven is a 15-page streetwear shop built with plain HTML, CSS and vanilla JavaSc
 
 | Resource | Link |
 |---|---|
-| Live website | https://haidkhan.github.io/SE-D_Group05_Coven/ |
+| Live website | https://haidkhan.github.io/SE-D_Group05_Coven/  |
 | GitHub repository | https://github.com/HaidKhan/SE-D_Group05_Coven |
 | User feedback form | https://forms.gle/GXjvTUcJogqy1wJbA |
 | Prototype & Feedback Report | [docs/Prototype_and_Feedback_Report.pdf](docs/Prototype_and_Feedback_Report.pdf) |
