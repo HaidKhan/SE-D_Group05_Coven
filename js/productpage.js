@@ -150,10 +150,11 @@
             '<h1 class="product-title">' + product.name + '</h1>' +
           '</div>' +
 
-          '<div class="product-meta-specs">' +
-            '<p class="product-price-line"><span class="spec-label">Price:</span> ' + formatPrice(product.price) + '</p>' +
-            '<p class="product-fabric-line"><span class="spec-label">Fabric:</span> ' + assets.fabric + '</p>' +
-          '</div>' +
+         '<div class="product-meta-specs">' +
+  '<p class="product-category-line"><span class="spec-label">Category:</span> ' + assets.group + '</p>' +
+  '<p class="product-price-line"><span class="spec-label">Price:</span> ' + formatPrice(product.price) + '</p>' +
+  '<p class="product-fabric-line"><span class="spec-label">Fabric:</span> ' + assets.fabric + '</p>' +
+'</div>' +
 
           '<p class="product-description">' + product.description + '</p>' +
 
