@@ -5,55 +5,104 @@
 
 (function () {
   var PRODUCT_ASSETS = {
-    "men-shadow-hoodie": {
-      front: "../images/men-shadow-hoodie.svg",
-      back:  "../images/men-shadow-hoodie-back.svg",
-      group: "HOODIES",
-      fabric: "100% Heavyweight Combed Cotton Fleece (420 GSM)"
-    },
-    "men-dusk-tee": {
-      front: "../images/men-dusk-tee.svg",
-      back:  "../images/men-dusk-tee-back.svg",
-      group: "GRAPHIC TEES",
-      fabric: "100% Sun-Washed Ring-Spun Jersey (260 GSM)"
-    },
-    "men-cargo-trousers": {
-      front: "../images/men-cargo-trousers.svg",
-      back:  "../images/men-cargo-trousers-back.svg",
-      group: "TROUSERS",
-      fabric: "100% Heavyweight Brushed Cotton Twill (340 GSM)"
-    },
-    "men-heavy-overshirt": {
-      front: "../images/men-heavy-overshirt.svg",
-      back:  "../images/men-heavy-overshirt-back.svg",
-      group: "OUTERWEAR",
-      fabric: "Brushed Wool-Cotton Blend Flannel (380 GSM)"
-    },
-    "women-boxy-hoodie": {
-      front: "../images/women-boxy-hoodie.svg",
-      back:  "../images/women-boxy-hoodie-back.svg",
-      group: "HOODIES",
-      fabric: "100% Loopback Organic Cotton Fleece (400 GSM)"
-    },
-    "women-coven-tee": {
-      front: "../images/women-coven-tee.svg",
-      back:  "../images/women-coven-tee-back.svg",
-      group: "GRAPHIC TEES",
-      fabric: "100% Combed Soft-Touch Jersey (240 GSM)"
-    },
-    "women-wide-leg-trousers": {
-      front: "../images/women-wide-leg-trousers.svg",
-      back:  "../images/women-wide-leg-trousers-back.svg",
-      group: "TROUSERS",
-      fabric: "Soft-Drape Blush Cotton Twill (310 GSM)"
-    },
-    "women-utility-jacket": {
-      front: "../images/women-utility-jacket.svg",
-      back:  "../images/women-utility-jacket-back.svg",
-      group: "OUTERWEAR",
-      fabric: "Heavyweight Garment-Dyed Canvas (410 GSM)"
-    }
-  };
+  "men-shadow-hoodie": {
+    front: "../images/men-shadow-hoodie.webp",
+    back: "../images/men-shadow-hoodie.webp",
+    group: "HOODIES",
+    fabric: "100% Heavyweight Combed Cotton Fleece (420 GSM)"
+  },
+  "men-dusk-tee": {
+    front: "../images/men-dusk-tee.webp",
+    back: "../images/men-dusk-tee-back.webp",
+    group: "GRAPHIC TEES",
+    fabric: "100% Sun-Washed Ring-Spun Jersey (260 GSM)"
+  },
+  "men-cargo-trousers": {
+    front: "../images/men-cargo-trousers.webp",
+    back: "../images/men-cargo-trousers-back.webp",
+    group: "TROUSERS",
+    fabric: "100% Heavyweight Brushed Cotton Twill (340 GSM)"
+  },
+  "men-heavy-overshirt": {
+    front: "../images/men-heavy-overshirt.webp",
+    back: "../images/men-heavy-overshirt-back.webp",
+    group: "OUTERWEAR",
+    fabric: "Brushed Wool-Cotton Blend Flannel (380 GSM)"
+  },
+  "men-cherry-hoodie": {
+    front: "../images/men-cherry-hoodie.webp",
+    back: "../images/men-cherry-hoodie.webp",
+    group: "HOODIES",
+    fabric: "Cherry fleece hoodie"
+  },
+  "men-archive-tee": {
+    front: "../images/men-archive-tee.webp",
+    back: "../images/men-archive-tee-back.webp",
+    group: "GRAPHIC TEES",
+    fabric: "Archive graphic tee"
+  },
+  "men-varsity-bomber": {
+    front: "../images/men-varsity-bomber.webp",
+    back: "../images/men-varsity-bomber-back.webp",
+    group: "OUTERWEAR",
+    fabric: "Varsity bomber"
+  },
+  "men-utility-vest": {
+    front: "../images/men-utility-vest.webp",
+    back: "../images/men-utility-vest-back.webp",
+    group: "UTILITY",
+    fabric: "Utility vest"
+  },
+  "men-studio-zip-hoodie": {
+    front: "../images/men-studio-zip-hoodie.webp",
+    back: "../images/men-studio-zip-hoodie.webp",
+    group: "HOODIES",
+    fabric: "Studio zip hoodie"
+  },
+  "men-rose-tee": {
+    front: "../images/men-rose-tee.webp",
+    back: "../images/men-rose-tee.webp",
+    group: "GRAPHIC TEES",
+    fabric: "Rose tee"
+  },
+  "men-workwear-jacket": {
+    front: "../images/men-workwear-jacket.webp",
+    back: "../images/men-workwear-jacket.webp",
+    group: "OUTERWEAR",
+    fabric: "Workwear jacket"
+  },
+  "men-carpenter-pants": {
+    front: "../images/men-carpenter-pants.webp",
+    back: "../images/men-carpenter-pants.webp",
+    group: "TROUSERS",
+    fabric: "Carpenter pants"
+  },
+  "women-boxy-hoodie": {
+    front: "../images/women-boxy-hoodie.webp",
+    back: "../images/women-boxy-hoodie-back.webp",
+    group: "HOODIES",
+    fabric: "100% Loopback Organic Cotton Fleece (400 GSM)"
+  },
+  "women-coven-tee": {
+    front: "../images/women-coven-tee.svg",
+    back: "../images/women-coven-tee-back.svg",
+    group: "GRAPHIC TEES",
+    fabric: "100% Combed Soft-Touch Jersey (240 GSM)"
+  },
+  "women-wide-leg-trousers": {
+    front: "../images/women-wide-leg-trousers.svg",
+    back: "../images/women-wide-leg-trousers-back.svg",
+    group: "TROUSERS",
+    fabric: "Soft-Drape Blush Cotton Twill (310 GSM)"
+  },
+  "women-utility-jacket": {
+    front: "../images/women-utility-jacket.svg",
+    back: "../images/women-utility-jacket-back.svg",
+    group: "OUTERWEAR",
+    fabric: "Heavyweight Garment-Dyed Canvas (410 GSM)"
+  }
+};
+
 
   var CATEGORY_META = {
     men:              { label: "MEN", href: "men.html" },

@@ -23,13 +23,21 @@
   };
 
   var CUSTOM_IMAGES = {
-    "men-shadow-hoodie":       "../images/placeholder.svg",
-    "men-dusk-tee":            "../images/men-dusk-tee.svg",
-    "men-cargo-trousers":      "../images/men-cargo-trousers.svg",
-    "men-heavy-overshirt":     "../images/men-heavy-overshirt.svg",
-    "women-boxy-hoodie":       "../images/women-boxy-hoodie.svg",
-    "women-coven-tee":         "../images/women-coven-tee.svg",
-    "women-wide-leg-trousers": "../images/women-wide-leg-trousers.svg",
+    "men-shadow-hoodie":       "../images/men-shadow-hoodie.webp",
+    "men-dusk-tee":            "../images/men-dusk-tee.webp",
+    "men-cargo-trousers":      "../images/men-cargo-trousers.webp",
+    "men-heavy-overshirt":      "../images/men-heavy-overshirt.webp",
+    "men-cherry-hoodie":       "../images/men-cherry-hoodie.webp",
+    "men-archive-tee":         "../images/men-archive-tee.webp",
+    "men-varsity-bomber":      "../images/men-varsity-bomber.webp",
+    "men-utility-vest":        "../images/men-utility-vest.webp",
+    "men-studio-zip-hoodie":   "../images/men-studio-zip-hoodie.webp",
+    "men-rose-tee":            "../images/men-rose-tee.webp",
+    "men-workwear-jacket":     "../images/men-workwear-jacket.webp",
+    "men-carpenter-pants":     "../images/men-carpenter-pants.webp",
+    "women-boxy-hoodie":       "../images/women-boxy-hoodie.webp",
+    "women-coven-tee":         "../images/women-coven-tee.webp",
+    "women-wide-leg-trousers": "../images/women-wide-leg-trousers.jpg",
     "women-utility-jacket":    "../images/women-utility-jacket.svg"
   };
 
@@ -42,7 +50,7 @@
         name:        "Cherry Fleece Hoodie",
         price:       7800,
         editKey:     "hoodies",
-        image:       "../images/men-cherry-hoodie.svg",
+        image:       "../images/men-cherry-hoodie.webp",
         imageAlt:    "Heavyweight cherry fleece pullover hoodie for men",
         description: "Garment-dyed cherry brushed fleece pullover with dropped shoulders and kangaroo pocket.",
         featured:    false
@@ -53,7 +61,7 @@
         name:        "Archive Graphic Tee",
         price:       3500,
         editKey:     "tees",
-        image:       "../images/men-archive-tee.svg",
+        image:       "../images/men-archive-tee.webp",
         imageAlt:    "Dark wine Archive No. 04 graphic tee for men",
         description: "Relaxed dark-wine jersey tee featuring the Archive No. 04 geometric chest print.",
         featured:    false
@@ -64,7 +72,7 @@
         name:        "Varsity Bomber",
         price:       13500,
         editKey:     "outerwear",
-        image:       "../images/men-varsity-bomber.svg",
+        image:       "../images/men-varsity-bomber.webp",
         imageAlt:    "Cherry and ivory varsity bomber jacket for men",
         description: "Heavyweight cherry wool-blend body paired with ivory sleeves and striped rib trim.",
         featured:    true
@@ -75,7 +83,7 @@
         name:        "Utility Field Vest",
         price:       7200,
         editKey:     "utility",
-        image:       "../images/men-utility-vest.svg",
+        image:       "../images/men-utility-vest.webp",
         imageAlt:    "Dark wine multi-pocket utility field vest for men",
         description: "Structured layering field vest with four bellows utility pockets and matte snap flaps.",
         featured:    false
@@ -86,7 +94,7 @@
         name:        "Studio Zip Hoodie",
         price:       8200,
         editKey:     "hoodies",
-        image:       "../images/men-studio-zip-hoodie.svg",
+        image:       "../images/men-studio-zip-hoodie.webp",
         imageAlt:    "Ivory full-zip boxy hoodie for men",
         description: "Sun-washed ivory full-zip fleece hoodie with contrast cherry zipper and split pockets.",
         featured:    false
@@ -97,7 +105,7 @@
         name:        "Rose Emblem Tee",
         price:       3400,
         editKey:     "tees",
-        image:       "../images/men-rose-tee.svg",
+        image:       "../images/men-rose-tee.webp",
         imageAlt:    "Rose red Graphic Society emblem tee for men",
         description: "Tonal rose-red crew-neck tee printed with the Coven Graphic Society crest.",
         featured:    false
@@ -108,7 +116,7 @@
         name:        "Workwear Jacket",
         price:       11800,
         editKey:     "outerwear",
-        image:       "../images/men-workwear-jacket.svg",
+        image:       "../images/men-workwear-jacket.webp",
         imageAlt:    "Dark wine cropped canvas workwear jacket for men",
         description: "Cropped heavyweight canvas work jacket with contrast cherry collar and twin chest pockets.",
         featured:    false
@@ -119,7 +127,7 @@
         name:        "Carpenter Twill Pants",
         price:       7000,
         editKey:     "utility",
-        image:       "../images/men-carpenter-pants.svg",
+        image:       "../images/men-carpenter-pants.webp",
         imageAlt:    "Cherry double-knee carpenter twill trousers for men",
         description: "Straight-wide cotton twill carpenter trousers with reinforced double-knee panels.",
         featured:    false
